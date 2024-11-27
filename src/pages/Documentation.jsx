@@ -3,6 +3,12 @@ import { motion } from "framer-motion";
 import PageLayout from "../components/PageLayout";
 import { Server, Layout, FileText } from "lucide-react";
 import ent from "../assets/images/architecture/ent.webp";
+import onedoc from '../assets/documents/EstablishmentofaNationalDataDictionaryUsingOpenConceptLaOCL.docx';
+import twodoc from '../assets/documents/ImpiloTechnologyBlueprint.docx';
+import threedoc from '../assets/documents/ImpiloTechnologyStackandOnboardingSummary.docx';
+import fourDoc from '../assets/documents/ImpiloTechnologyBlueprint.docx'
+
+
 
 const Documentation = () => {
   const techStackData = {
@@ -55,38 +61,38 @@ const Documentation = () => {
   const documents = [
     {
       title: "Technology Blueprint",
-      path: "/documents/Impilo Technology Blueprint.docx",
+      path: fourDoc,
       description: "Comprehensive technical architecture and system design",
       color: "border-green-500",
       icon: <FileText className="w-6 h-6 text-green-600" />
     },
     {
       title: "Technology Stack & Onboarding",
-      path: "/documents/Impilo Technology Stack and Onboarding Summary.docx",
+      path: threedoc,
       description: "Technical stack overview and onboarding procedures",
       color: "border-yellow-500",
       icon: <FileText className="w-6 h-6 text-yellow-600" />
     },
     {
       title: "National Data Dictionary",
-      path: "/documents/EstablishmentofaNationalDataDictionaryUsingOpenConceptLaOCL.docx",
+      path: onedoc,
       description: "Standards for health data terminology and definitions",
       color: "border-red-500",
       icon: <FileText className="w-6 h-6 text-red-600" />
     },
     {
       title: "Technical Standards",
-      path: "/documents/Minimum Technical Standards for Implementation of Impilo EHR.docx",
+      path: twodoc,
       description: "Minimum requirements for system implementation",
       color: "border-blue-500",
       icon: <FileText className="w-6 h-6 text-blue-600" />
     }
   ];
 
-  const handleDownload = (path, fileName) => {
-    const link = document.createElement('a');
-    link.href = path;
-    link.download = fileName;
+  const handleDownload = (path) => {
+    const link = document.createElement("a");
+    link.href = path; // Dynamic path
+    link.download = path.split("/").pop(); // Extract filename from path
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
