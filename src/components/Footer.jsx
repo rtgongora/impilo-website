@@ -18,20 +18,20 @@ const Footer = () => {
         { name: "Community", path: "/community" }
       ]
     },
-    {
-      title: "Resources",
-      links: [
-        { name: "API Documentation", path: "/docs/api" },
-        { name: "Contribution Policy", path: "/docs/contribute" },
-        { name: "Technology Stack", path: "/docs/tech" }
-      ]
-    },
+    // {
+    //   title: "Resources",
+    //   links: [
+    //     { name: "API Documentation", path: "/docs/api" },
+    //     { name: "Contribution Policy", path: "/docs/contribute" },
+    //     { name: "Technology Stack", path: "/docs/tech" }
+    //   ]
+    // },
     {
       title: "Connect",
       content: [
         "Ministry of Health and Child Care",
         "Zimbabwe",
-        "support@impilo.health"
+        "pr@mohcc.gov.zw"
       ]
     }
   ];

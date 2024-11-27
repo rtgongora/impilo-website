@@ -82,7 +82,7 @@ const About = () => {
           content="Learn about Impilo, Zimbabwe's innovative electronic health record system transforming healthcare delivery since 2015."
         />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://yourwebsite.com/about" />
+        <link rel="canonical" href="https://impilo.mohcc.gov.zw/about" />
       </Helmet>
 
       <main className="py-12 md:py-20 bg-gradient-to-br from-white to-gray-50">

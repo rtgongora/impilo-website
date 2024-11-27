@@ -116,7 +116,7 @@ const Documentation = () => {
           name="keywords"
           content="Impilo documentation, healthcare system docs, EHR implementation, technical guides, API reference"
         />
-        <link rel="canonical" href="https://yourwebsite.com/documentation" />
+        <link rel="canonical" href="https://impilo.mohcc.gov.zw/documentation" />
         <meta
           property="og:title"
           content="Impilo EHR Documentation and Technical Guides"

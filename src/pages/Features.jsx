@@ -60,7 +60,7 @@ const Features = () => {
           name="keywords"
           content="healthcare features, EHR system, medical records, healthcare analytics, patient data security, Zimbabwe healthcare"
         />
-        <link rel="canonical" href="https://yourwebsite.com/features" />
+        <link rel="canonical" href="https://impilo.mohcc.gov.zw/features" />
       </Helmet>
 
       <main className="min-h-screen">

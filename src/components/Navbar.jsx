@@ -1,6 +1,7 @@
 import  { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import home from '../assets/images/MOHCC-Logo.png'
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -32,7 +33,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="flex items-center space-x-2">
-            <img src="/src/assets/images/MOHCC-Logo.png" alt="Impilo Logo" className="w-16" />
+            <img src={home} alt="Impilo Logo" className="w-16" />
             {/* <span className={`text-xl font-bold ${
               isScrolled ? 'text-gray-900' : 'text-white'
             }`}>
@@ -89,15 +90,6 @@ const Navbar = () => {
                 {link.name}
               </Link>
             ))}
-            <a
-              href="https://github.com/your-repo"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block px-3 py-2 text-green-600 font-semibold hover:text-green-700"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Get Started
-            </a>
           </div>
         </div>
       )}
