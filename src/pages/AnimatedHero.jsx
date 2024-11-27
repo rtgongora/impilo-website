@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import one from '../assets/images/10.png';
 import two from '../assets/images/13.png';
 import three from '../assets/images/1.png';
-import impilo from '../assets/images/impilo.png'
+import impilo from '../assets/logo/impilo.svg'
 
 const AnimatedHero = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -180,9 +180,6 @@ const AnimatedHero = () => {
             transition={{ duration: 1, delay: 0.2 }}
           >
              <img src={impilo} alt="Impilo Logo" className="h-16" />
-            <h1 className="text-7xl font-bold text-white mb-6 leading-tight">
-              Impilo Electronic Health Records
-            </h1>
           </motion.div>
 
           <motion.div
