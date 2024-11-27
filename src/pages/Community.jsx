@@ -4,24 +4,28 @@ import PageLayout from '../components/PageLayout';
 const Community = () => {
   const communityFeatures = [
     {
-      icon: <Code className="h-8 w-8 text-purple-600" />,
+      icon: <Code className="h-8 w-8 text-green-600" />,
       title: "Open Source",
-      description: "Contribute to our codebase and help improve healthcare delivery"
+      description: "Contribute to our codebase and help improve healthcare delivery",
+      color: "border-l-4 border-green-500"
     },
     {
-      icon: <Users className="h-8 w-8 text-blue-600" />,
+      icon: <Users className="h-8 w-8 text-yellow-600" />,
       title: "Join the Team",
-      description: "Work with other developers, designers, and healthcare professionals"
+      description: "Work with other developers, designers, and healthcare professionals",
+      color: "border-l-4 border-yellow-500"
     },
     {
-      icon: <MessageSquare className="h-8 w-8 text-green-600" />,
+      icon: <MessageSquare className="h-8 w-8 text-red-600" />,
       title: "Discussion Forums",
-      description: "Engage in discussions about healthcare technology"
+      description: "Engage in discussions about healthcare technology",
+      color: "border-l-4 border-red-500"
     },
     {
-      icon: <Heart className="h-8 w-8 text-grey-600" />,
+      icon: <Heart className="h-8 w-8 text-green-600" />,
       title: "Make an Impact",
-      description: "Help improve healthcare delivery in Zimbabwe"
+      description: "Help improve healthcare delivery in Zimbabwe",
+      color: "border-l-4 border-green-500"
     }
   ];
 
@@ -29,60 +33,60 @@ const Community = () => {
     {
       title: "Enhanced Data Integration",
       description: "Standardising processes for confirming data completeness and accuracy provides an opportunity to significantly enhance data utilisation and its seamless integration with other systems.",
-      color: "bg-blue-50 border-blue-200"
+      color: "border-l-4 border-green-500 bg-green-50"
     },
     {
       title: "Sustainable Infrastructure",
       description: "Ensuring that technology and methodologies are sustainable, reliable, and secure paves the way for more consistent and effective approaches to testing and deploying technologies.",
-      color: "bg-purple-50 border-purple-200"
+      color: "border-l-4 border-yellow-500 bg-yellow-50"
     },
     {
       title: "Human Resources",
       description: "Supporting skills development for the software developers and support staff bolsters consistent support and adoption of the system.",
-      color: "bg-pink-50 border-pink-200"
+      color: "border-l-4 border-red-500 bg-red-50"
     },
     {
       title: "Governance Foundation",
       description: "Supporting the development of an enabling environment for the Impilo EHR requires a clear pathway built through leadership, governance, strategy, investment, and compliance.",
-      color: "bg-indigo-50 border-indigo-200"
+      color: "border-l-4 border-green-500 bg-green-50"
     },
     {
       title: "Global Good",
       description: "Promoting Impilo as a Global Good offers the chance to not just elevate its status but to also ensure its sustainability, development, and adoption, initially in Zimbabwe and subsequently in other countries.",
-      color: "bg-teal-50 border-teal-200"
+      color: "border-l-4 border-yellow-500 bg-yellow-50"
     }
   ];
 
   const stakeholderGroups = [
     {
-      icon: <Building className="h-6 w-6 text-blue-600" />,
+      icon: <Building className="h-6 w-6 text-green-600" />,
       title: "Academic Institutions",
       description: "Universities, institutes, and research groups with interest in health technology and informatics.",
-      color: "border-blue-200"
+      color: "border-l-4 border-green-500"
     },
     {
-      icon: <Users2 className="h-6 w-6 text-purple-600" />,
+      icon: <Users2 className="h-6 w-6 text-yellow-600" />,
       title: "Funders and Partners",
       description: "Organisations that wish to use Impilo at their facilities or provide resources to improve or expand Impilo's functionality.",
-      color: "border-purple-200"
+      color: "border-l-4 border-yellow-500"
     },
     {
-      icon: <Landmark className="h-6 w-6 text-pink-600" />,
+      icon: <Landmark className="h-6 w-6 text-red-600" />,
       title: "Government Ministries",
       description: "Governmental units whose role includes work to support and implement Impilo and other technologies to improve healthcare quality.",
-      color: "border-pink-200"
+      color: "border-l-4 border-red-500"
     },
     {
-      icon: <UserCircle className="h-6 w-6 text-indigo-600" />,
+      icon: <UserCircle className="h-6 w-6 text-green-600" />,
       title: "Individual Contributors",
       description: "Individuals with skills in technology, healthcare, and health records interested in supporting locally-developed open-source software.",
-      color: "border-indigo-200"
+      color: "border-l-4 border-green-500"
     },
     {
-      icon: <UserCheck className="h-6 w-6 text-teal-600" />,
+      icon: <UserCheck className="h-6 w-6 text-yellow-600" />,
       title: "End Users",
       description: "Service providers, staff, managers, decision-makers, and anyone else who accesses its data or uses Impilo for clinical data entry.",
-      color: "border-teal-200"
+      color: "border-l-4 border-yellow-500"
     }
   ];
 
@@ -91,12 +95,12 @@ const Community = () => {
       title="Community"
       description="Join our growing community of healthcare innovators"
     >
-      <div className="py-20 bg-gradient-to-b from-white to-gray-50">
+      <div className="py-20 bg-gradient-to-br from-white to-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Community Features */}
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
             {communityFeatures.map((feature, index) => (
-              <div key={index} className="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-all duration-300 border-2 border-gray-200 hover:border-gray-300 transform hover:-translate-y-1">
+              <div key={index} className={`bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-all duration-300 ${feature.color} transform hover:-translate-y-1`}>
                 <div className="mb-4">{feature.icon}</div>
                 <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
                 <p className="text-gray-600">{feature.description}</p>
@@ -117,7 +121,7 @@ const Community = () => {
             <h3 className="text-2xl font-bold mb-6 text-gray-800">Key Opportunities</h3>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
               {copOpportunities.map((opportunity, index) => (
-                <div key={index} className={`rounded-lg shadow-md p-6 border-2 ${opportunity.color} transform hover:-translate-y-1 transition-all duration-300`}>
+                <div key={index} className={`rounded-lg shadow-md p-6 ${opportunity.color} transform hover:-translate-y-1 transition-all duration-300`}>
                   <h4 className="text-xl font-semibold mb-3 text-gray-800">{opportunity.title}</h4>
                   <p className="text-gray-600">{opportunity.description}</p>
                 </div>
@@ -128,7 +132,7 @@ const Community = () => {
             <h3 className="text-2xl font-bold mb-6 text-gray-800">Our Stakeholders</h3>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
               {stakeholderGroups.map((group, index) => (
-                <div key={index} className={`flex items-start space-x-4 p-6 bg-white rounded-lg shadow-md border-2 ${group.color} transform hover:-translate-y-1 transition-all duration-300`}>
+                <div key={index} className={`flex items-start space-x-4 p-6 bg-white rounded-lg shadow-md ${group.color} transform hover:-translate-y-1 transition-all duration-300`}>
                   <div className="flex-shrink-0">
                     {group.icon}
                   </div>
@@ -141,7 +145,7 @@ const Community = () => {
             </div>
 
             {/* ZimHIE Subgroup */}
-            <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-8 mb-16 border-2 border-blue-200">
+            <div className="bg-gradient-to-br from-green-50 to-yellow-50 rounded-xl p-8 mb-16 border-l-4 border-green-500">
               <h3 className="text-2xl font-bold mb-4 text-gray-800">ZimHIE Subgroup</h3>
               <p className="text-gray-700 mb-6">
                 A specialized subgroup focused on implementing and maintaining a health information exchange 

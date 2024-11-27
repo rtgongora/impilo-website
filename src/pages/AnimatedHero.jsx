@@ -41,7 +41,7 @@ const AnimatedHero = () => {
           </defs>
           
           {/* Animated DNA Helix */}
-          <motion.g
+       {/*    <motion.g
             initial={{ rotate: 0 }}
             animate={{ rotate: 360 }}
             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
@@ -49,12 +49,12 @@ const AnimatedHero = () => {
             <path d="M500 200C300 400 700 600 500 800" stroke="url(#grad1)" strokeWidth="20" fill="none" filter="url(#glow)" />
             <path d="M500 200C700 400 300 600 500 800" stroke="url(#grad1)" strokeWidth="20" fill="none" filter="url(#glow)" />
             
-            {/* Connection nodes */}
+            {/* Connection nodes }
             {[...Array(5)].map((_, i) => (
               <circle key={i} cx={500 + Math.sin(i * Math.PI / 2) * 100} cy={300 + i * 100} r="15" 
                       fill="#4ade80" filter="url(#glow)" />
             ))}
-          </motion.g>
+          </motion.g> 
 
           {/* Pulsing Medical Cross */}
           {/* <motion.path

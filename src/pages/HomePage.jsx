@@ -225,7 +225,7 @@ const HomePage = () => {
       </section>
 
       {/* Objectives */}
-      <section className="py-24 bg-gradient-to-br from-yellow-500 to-red-500 relative overflow-hidden">
+      <section className="py-24 bg-gradient-to-br from-yellow-400 to-green-600 relative overflow-hidden">
         <div className="absolute inset-0">
           <img
             src="/api/placeholder/1920/1080"
@@ -247,7 +247,7 @@ const HomePage = () => {
             {objectives.map((objective, idx) => (
               <div
                 key={idx}
-                className="bg-white/10 backdrop-blur-lg rounded-xl p-8 hover:bg-white/20 transition-all"
+                className="bg-white/10 backdrop-blur-lg rounded-xl p-8 hover:bg-white/20 transition-all border border-white/20"
               >
                 <div className="bg-white/10 rounded-full w-16 h-16 flex items-center justify-center mb-6">
                   {objective.icon}
