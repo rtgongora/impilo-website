@@ -7,7 +7,6 @@ import two from '../assets/images/13.png';
 import three from '../assets/images/1.png';
 
 const AnimatedHero = () => {
-  const [isVisible, setIsVisible] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const backgrounds = [
@@ -56,15 +55,6 @@ const AnimatedHero = () => {
             ))}
           </motion.g> 
 
-          {/* Pulsing Medical Cross */}
-          {/* <motion.path
-  d="M450 350 A100 100 0 1 1 450 550 L550 550 A100 100 0 1 1 550 350 Z"
-  fill="#22c55e"
-  filter="url(#glow)"
-  initial={{ scale: 1, opacity: 0.5 }}
-  animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
-  transition={{ duration: 2, repeat: Infinity }}
-/> */}
         </svg>
       ),
       position: "right"
@@ -112,7 +102,6 @@ const AnimatedHero = () => {
   ];
 
   useEffect(() => {
-    setIsVisible(true);
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % backgrounds.length);
     }, 5000);

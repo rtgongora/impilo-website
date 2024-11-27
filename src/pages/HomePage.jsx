@@ -1,12 +1,10 @@
 import { Link } from "react-router-dom";
 import {
-  ArrowRight,
   CheckCircle,
   Heart,
   Activity,
   Users,
   Bell,
-  ChevronDown,
   Calendar,
   Stethoscope,
   Baby,
@@ -14,15 +12,10 @@ import {
   Clipboard,
   PillIcon,
 } from "lucide-react";
-import { useEffect, useState } from "react";
 import AnimatedHero from "./AnimatedHero";
 
 const HomePage = () => {
-  const [isVisible, setIsVisible] = useState(false);
 
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
 
   const healthModules = [
     {
