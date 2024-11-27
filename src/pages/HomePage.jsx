@@ -24,6 +24,7 @@ import typescript from "../assets/images/techstack/ts.webp";
 import dhis2 from "../assets/images/DHIS2.png";
 import java from "../assets/images/techstack/java-logo-1.webp";
 import kafka from "../assets/images/techstack/kafka.webp";
+import gih from '../assets/images/hea.gif'
 
 
 // Partner Image Imports
@@ -297,7 +298,7 @@ const HomePage = () => {
               Our integrated system provides a complete suite of healthcare
               management modules
               <img
-                src="/src/assets/images/hea.gif"
+                src={gih}
                 alt="Healthcare modules illustration"
                 className="rounded-2xl w-24 md:w-32"
                 loading="lazy"
