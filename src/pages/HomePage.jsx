@@ -43,6 +43,7 @@ import worldBank from "../assets/images/partners/world-bank-logo.webp";
 import zach from "../assets/images/partners/ZACH.webp";
 import zhi from "../assets/images/partners/zhi.webp";
 import zimtech from "../assets/images/partners/zimttech.webp";
+import one from '../assets/images/1.png'
 
 const HomePage = () => {
   const partners = [
@@ -217,7 +218,7 @@ const HomePage = () => {
           name="keywords"
           content="healthcare management, Zimbabwe, electronic health records, MoHCC, medical software"
         />
-        <link rel="canonical" href="https://yourwebsite.com" />
+        <link rel="canonical" href="https://impilo.mohcc.gov.zw" />
         <meta
           property="og:title"
           content="Impilo - Healthcare Management System in Zimbabwe"
@@ -227,11 +228,8 @@ const HomePage = () => {
           content="Comprehensive healthcare management system designed and developed by Zimbabweans for Zimbabwe's healthcare system."
         />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://yourwebsite.com" />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/og-image.jpg"
-        />
+        <meta property="og:url" content="https://impilo.mohcc.gov.zw" />
+  
       </Helmet>
 
       <AnimatedHero />
@@ -267,7 +265,7 @@ const HomePage = () => {
             </div>
             <div className="relative mt-8 md:mt-0">
               <img
-                src="/src/assets/images/1.png"
+                src={one}
                 alt="Healthcare professionals using Impilo system in Zimbabwe"
                 className="rounded-2xl shadow-2xl w-full"
                 loading="lazy"

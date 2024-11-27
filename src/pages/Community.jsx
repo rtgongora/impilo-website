@@ -14,6 +14,7 @@ import PageLayout from "../components/PageLayout";
 import cop from "../assets/images/partners/community/cop.webp";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 
 
 const Community = () => {
@@ -132,7 +133,7 @@ const Community = () => {
           name="keywords"
           content="healthcare community, open source healthcare, Zimbabwe healthcare, Impilo community, health technology, Community of Practice"
         />
-        <link rel="canonical" href="https://yourwebsite.com/community" />
+        <link rel="canonical" href="https://impilo.mohcc.gov.zw" />
         <meta
           property="og:title"
           content="Join Impilo's Healthcare Innovation Community"
@@ -142,11 +143,8 @@ const Community = () => {
           content="Be part of Zimbabwe's healthcare revolution. Join developers, healthcare professionals, and innovators in our community."
         />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://yourwebsite.com/community" />
-        <meta
-          property="og:image"
-          content="https://yourwebsite.com/cop-image.jpg"
-        />
+        <meta property="og:url" content="https://impilo.mohcc.gov.zw" />
+       
       </Helmet>
 
       <div className="py-12 md:py-20 bg-gradient-to-br from-white to-gray-50">
@@ -306,18 +304,20 @@ const Community = () => {
               enthusiast, there's a place for you in our community.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                className="bg-white text-green-600 px-6 md:px-8 py-3 rounded-full hover:bg-green-50 transition-colors duration-300 border-2 border-green-200"
-              >
-                Join Discord
-              </motion.button>
-              <motion.button
+              <Link to="/contact">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  className="bg-white text-green-600 px-6 md:px-8 py-3 rounded-full hover:bg-green-50 transition-colors duration-300 border-2 border-green-200"
+                >
+                  Contact Us
+                </motion.button>
+              </Link>
+              {/* <motion.button
                 whileHover={{ scale: 1.05 }}
                 className="border-2 border-white text-white px-6 md:px-8 py-3 rounded-full hover:bg-white/10 transition-colors duration-300"
               >
                 View GitHub
-              </motion.button>
+              </motion.button> */}
             </div>
           </motion.div>
         </div>
