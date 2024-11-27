@@ -32,12 +32,12 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="flex items-center space-x-2">
-            <img src="/api/placeholder/40/40" alt="Impilo Logo" className="h-10 w-10" />
-            <span className={`text-xl font-bold ${
+            <img src="/src/assets/images/MOHCC-Logo.png" alt="Impilo Logo" className="w-16" />
+            {/* <span className={`text-xl font-bold ${
               isScrolled ? 'text-gray-900' : 'text-white'
             }`}>
               Impilo EHR
-            </span>
+            </span> */}
           </Link>
           
           <div className="hidden md:flex items-center space-x-8">
@@ -46,7 +46,7 @@ const Navbar = () => {
                 key={link.path}
                 to={link.path}
                 className={`${
-                  isScrolled ? 'text-gray-600 hover:text-green-600' : 'text-white hover:text-green-200'
+                  isScrolled ? 'text-gray-600 hover:text-green-600' : 'text-black hover:text-green-200'
                 } transition-colors ${
                   location.pathname === link.path ? 'font-semibold' : ''
                 }`}

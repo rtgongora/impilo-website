@@ -1,0 +1,381 @@
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  CheckCircle,
+  Heart,
+  Activity,
+  Users,
+  Bell,
+  ChevronDown,
+  Calendar,
+  Stethoscope,
+  Baby,
+  Thermometer,
+  Clipboard,
+  PillIcon,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import AnimatedHero from "./AnimatedHero"; // Import the AnimatedHero component
+
+const HomePage = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
+  const healthModules = [
+    {
+      category: "Core Services",
+      items: [
+        { name: "Client Registration", icon: <Users className="h-5 w-5" /> },
+        {
+          name: "General Consultation",
+          icon: <Stethoscope className="h-5 w-5" />,
+        },
+        {
+          name: "HIV Testing Services (HTS)",
+          icon: <Clipboard className="h-5 w-5" />,
+        },
+        {
+          name: "Antiretroviral Therapy (ART)",
+          icon: <PillIcon className="h-5 w-5" />,
+        },
+        {
+          name: "Pre-exposure prophylaxis (PrEP)",
+          icon: <Thermometer className="h-5 w-5" />,
+        },
+        {
+          name: "Sexually Transmitted Infections (STI)",
+          icon: <Activity className="h-5 w-5" />,
+        },
+      ],
+    },
+    {
+      category: "Maternal & Child Health",
+      items: [
+        { name: "Antenatal Care (ANC)", icon: <Heart className="h-5 w-5" /> },
+        { name: "Labour and Delivery", icon: <Baby className="h-5 w-5" /> },
+        {
+          name: "Postnatal care (PNC)",
+          icon: <Calendar className="h-5 w-5" />,
+        },
+        {
+          name: "Nutrition and Growth Monitoring",
+          icon: <Activity className="h-5 w-5" />,
+        },
+        { name: "Family Planning", icon: <Users className="h-5 w-5" /> },
+        {
+          name: "Vaccinations (ZEPI)",
+          icon: <Thermometer className="h-5 w-5" />,
+        },
+      ],
+    },
+    {
+      category: "Specialized Care",
+      items: [
+        {
+          name: "Tuberculosis (TB)",
+          icon: <Stethoscope className="h-5 w-5" />,
+        },
+        {
+          name: "Cervical cancer screening",
+          icon: <Clipboard className="h-5 w-5" />,
+        },
+        {
+          name: "Voluntary Medical Male Circumcision",
+          icon: <Users className="h-5 w-5" />,
+        },
+        { name: "Pharmacy", icon: <PillIcon className="h-5 w-5" /> },
+        {
+          name: "Commodities Management",
+          icon: <Clipboard className="h-5 w-5" />,
+        },
+        { name: "IMNCI", icon: <Baby className="h-5 w-5" /> },
+      ],
+    },
+  ];
+
+  const objectives = [
+    {
+      icon: <Heart className="h-8 w-8 text-green-600" />,
+      title: "Patient Care",
+      description:
+        "Improve patient care and management through the continuum of care",
+    },
+    {
+      icon: <Activity className="h-8 w-8 text-green-600" />,
+      title: "Health Delivery System",
+      description:
+        "Increase efficiencies, improve quality of care, and reduce costs in the health delivery system",
+    },
+    {
+      icon: <Bell className="h-8 w-8 text-green-600" />,
+      title: "Information",
+      description:
+        "Collect, manage, utilize, and share information between all stakeholders",
+    },
+    {
+      icon: <Users className="h-8 w-8 text-green-600" />,
+      title: "Technology",
+      description:
+        "Work seamlessly with other ICT systems in the health delivery system",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section with Animation */}
+      <AnimatedHero />
+
+      {/* Introduction */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">
+                Revolutionizing Healthcare Management in Zimbabwe
+              </h2>
+              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+                Impilo means life in IsiNdebele and health in IsiZulu. Our
+                system has been designed and developed by a 100% Zimbabwean
+                technical team, licensed under the Ministry of Health and Child
+                Care (MoHCC).
+              </p>
+              <div className="grid grid-cols-2 gap-6">
+                <div className="bg-green-50 p-6 rounded-xl">
+                  <div className="text-3xl font-bold text-green-600 mb-2">
+                    100%
+                  </div>
+                  <div className="text-gray-700">Zimbabwean Team</div>
+                </div>
+                <div className="bg-green-50 p-6 rounded-xl">
+                  <div className="text-3xl font-bold text-green-600 mb-2">
+                    24/7
+                  </div>
+                  <div className="text-gray-700">Support Available</div>
+                </div>
+              </div>
+            </div>
+            <div className="relative">
+              <img src="/src/assets/images/1.png"
+                alt="Healthcare in Zimbabwe"
+                className="rounded-2xl shadow-2xl"
+              />
+              
+              <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg">
+                <div className="flex items-center gap-4">
+                  <CheckCircle className="h-8 w-8 text-green-600" />
+                  <div>
+                    <div className="font-semibold">MoHCC Licensed</div>
+                    <div className="text-sm text-gray-600">
+                      Official Certification
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+               
+
+{/* <video width="400" controls>
+                  <source
+                    src="/src/assets/images/beat.mp4"
+                    // type={videoSrc.type}
+                   /></video> */}
+
+      {/* Modules Grid */}
+      <section className="py-24 bg-gray-50">
+      
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+         
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Comprehensive Health Modules
+            </h2>
+            <p className="text-xl text-gray-600  mx-auto">
+              Our integrated system provides a complete suite of healthcare
+              management modules
+              <img src="/src/assets/images/hea.gif"
+                alt="Healthcare in Zimbabwe"
+                className="rounded-2xl "
+              />
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {healthModules.map((category, idx) => (
+              <div
+                key={idx}
+                className="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-all"
+              >
+                <h3 className="text-2xl font-bold text-gray-900 mb-6">
+                  {category.category}
+                </h3>
+                <div className="space-y-4">
+                  {category.items.map((item, itemIdx) => (
+                    <div
+                      key={itemIdx}
+                      className="flex items-center gap-3 text-gray-700"
+                    >
+                      <div className="h-8 w-8 rounded-full bg-green-50 flex items-center justify-center text-green-600">
+                        {item.icon}
+                      </div>
+                      <span>{item.name}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Objectives */}
+      <section className="py-24 bg-gradient-to-br from-green-900 to-green-800 relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="/api/placeholder/1920/1080"
+            alt="Pattern"
+            className="w-full h-full object-cover opacity-10"
+          />
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              Our Objectives
+            </h2>
+            <p className="text-xl text-green-50 max-w-3xl mx-auto">
+              Driving healthcare innovation and accessibility across Zimbabwe
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {objectives.map((objective, idx) => (
+              <div
+                key={idx}
+                className="bg-white/10 backdrop-blur-lg rounded-xl p-8 hover:bg-white/20 transition-all"
+              >
+                <div className="bg-white/10 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                  {objective.icon}
+                </div>
+                <h3 className="text-xl font-bold text-white mb-4">
+                  {objective.title}
+                </h3>
+                <p className="text-green-50">{objective.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Technology Stack */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Built with Modern Technology
+            </h2>
+            <p className="text-xl text-gray-600">
+              Powered by industry-leading technologies
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              "JavaScript",
+              "Flutter",
+              "HL7",
+              "Dart",
+              "MySQL",
+              "TypeScript",
+              "DHIS2",
+              "Java",
+            ].map((tech, index) => (
+              <div
+                key={index}
+                className="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition-all"
+              >
+                <img
+                  src={`/src/assets/images/${tech}.png`}
+                  alt={tech}
+                  className="h-12 mx-auto mb-4"
+                />
+                <p className="text-center font-semibold text-gray-900">
+                  {tech}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Partners */}
+      <section className="py-24 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Our Partners
+            </h2>
+            <p className="text-xl text-gray-600">
+              Working together to improve healthcare in Zimbabwe
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              "Global-Fund",
+              "PEPFAR",
+              "CDC",
+              "BMGF",
+              "ZIMTTECH",
+              "UNDP",
+              "WHO",
+              "UNICEF",
+            ].map((partner, index) => (
+              <div
+                key={index}
+                className="bg-white p-8 rounded-xl shadow hover:shadow-lg transition-all"
+              >
+                {/* Previous code remains exactly the same until the Partners section img className */}
+                <img
+                      src={`/src/assets/images/${partner}.png`}
+                  alt={partner}
+                  className="h-12 mx-auto grayscale hover:grayscale-0 transition-all"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="py-24 bg-gradient-to-br from-green-900 to-green-800">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-12">
+            <h2 className="text-4xl font-bold text-white mb-6">
+              Join Our Open Source Community
+            </h2>
+            <p className="text-xl text-green-50 mb-8">
+              Contribute to an Electronic Health Record Management System with
+              the potential to help improve lives in Zimbabwe
+            </p>
+            <div className="flex flex-wrap justify-center gap-6">
+              <Link
+                to="/community"
+                className="bg-white text-green-800 px-8 py-4 rounded-full text-lg font-semibold 
+                         hover:bg-green-50 transition-all transform hover:scale-105"
+              >
+                Get Involved
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default HomePage;

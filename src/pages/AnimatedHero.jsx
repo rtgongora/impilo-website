@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import one from '../assets/images/1.png';
-import two from '../assets/images/2.png';
-import three from '../assets/images/3.png';
+import one from '../assets/images/10.png';
+import two from '../assets/images/13.png';
+import three from '../assets/images/1.png';
 
 const AnimatedHero = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -57,14 +57,14 @@ const AnimatedHero = () => {
           </motion.g>
 
           {/* Pulsing Medical Cross */}
-          <motion.path
-            d="M450 350H550V450H650V550H550V650H450V550H350V450H450Z"
-            fill="#22c55e"
-            filter="url(#glow)"
-            initial={{ scale: 1, opacity: 0.5 }}
-            animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          />
+          {/* <motion.path
+  d="M450 350 A100 100 0 1 1 450 550 L550 550 A100 100 0 1 1 550 350 Z"
+  fill="#22c55e"
+  filter="url(#glow)"
+  initial={{ scale: 1, opacity: 0.5 }}
+  animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
+  transition={{ duration: 2, repeat: Infinity }}
+/> */}
         </svg>
       ),
       position: "right"
@@ -189,6 +189,7 @@ const AnimatedHero = () => {
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
           >
+             <img src="/src/assets/images/Impilo EHR logo.png" alt="Impilo Logo" className="h-16" />
             <h1 className="text-7xl font-bold text-white mb-6 leading-tight">
               Impilo Electronic Health Records
             </h1>
