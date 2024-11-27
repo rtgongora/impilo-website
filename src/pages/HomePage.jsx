@@ -13,10 +13,16 @@ import {
   PillIcon,
 } from "lucide-react";
 import AnimatedHero from "./AnimatedHero";
+import javascript from '../assets/images/JavaScript.png';
+import flutter from '../assets/images/Flutter.png';
+import hl7 from '../assets/images/HL7.png';
+import dart from '../assets/images/Dart.png';
+import mysql from '../assets/images/MySQL.png';
+import typescript from '../assets/images/global.png';
+import dhis2 from '../assets/images/DHIS2.png';
+import java from '../assets/images/Java.png';
 
 const HomePage = () => {
-
-
   const healthModules = [
     {
       category: "Core Services",
@@ -88,6 +94,40 @@ const HomePage = () => {
       ],
     },
   ];
+  const techStack = [
+    {
+      name: "JavaScript",
+      image: javascript,
+    },
+    {
+      name: "Flutter",
+      image: flutter,
+    },
+    {
+      name: "HL7",
+      image: hl7,
+    },
+    {
+      name: "Dart",
+      image: dart,
+    },
+    {
+      name: "MySQL",
+      image: mysql,
+    },
+    {
+      name: "TypeScript",
+      image: typescript,
+    },
+    {
+      name: "DHIS2",
+      image: dhis2,
+    },
+    {
+      name: "Java",
+      image: java,
+    },
+  ];
 
   const objectives = [
     {
@@ -137,11 +177,15 @@ const HomePage = () => {
               </p>
               <div className="grid grid-cols-2 gap-6">
                 <div className="bg-green-50 p-6 rounded-xl">
-                  <div className="text-3xl font-bold text-green-600 mb-2">100%</div>
+                  <div className="text-3xl font-bold text-green-600 mb-2">
+                    100%
+                  </div>
                   <div className="text-gray-700">Zimbabwean Team</div>
                 </div>
                 <div className="bg-yellow-50 p-6 rounded-xl">
-                  <div className="text-3xl font-bold text-yellow-600 mb-2">24/7</div>
+                  <div className="text-3xl font-bold text-yellow-600 mb-2">
+                    24/7
+                  </div>
                   <div className="text-gray-700">Support Available</div>
                 </div>
               </div>
@@ -191,9 +235,13 @@ const HomePage = () => {
               <div
                 key={idx}
                 className={`bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-all 
-                ${idx === 0 ? 'border-l-4 border-green-500' : 
-                  idx === 1 ? 'border-l-4 border-yellow-500' : 
-                  'border-l-4 border-red-500'}`}
+                ${
+                  idx === 0
+                    ? "border-l-4 border-green-500"
+                    : idx === 1
+                    ? "border-l-4 border-yellow-500"
+                    : "border-l-4 border-red-500"
+                }`}
               >
                 <h3 className="text-2xl font-bold text-gray-900 mb-6">
                   {category.category}
@@ -268,30 +316,25 @@ const HomePage = () => {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              "JavaScript",
-              "Flutter",
-              "HL7",
-              "Dart",
-              "MySQL",
-              "TypeScript",
-              "DHIS2",
-              "Java",
-            ].map((tech, index) => (
+            {techStack.map((tech, index) => (
               <div
                 key={index}
-                className={`p-8 rounded-xl hover:shadow-lg transition-all 
-                ${index % 3 === 0 ? 'bg-green-50' : 
-                  index % 3 === 1 ? 'bg-yellow-50' : 
-                  'bg-red-50'}`}
+                className={`p-8 rounded-xl hover:shadow-lg transition-all transform hover:-translate-y-1 duration-300
+              ${
+                index % 3 === 0
+                  ? "bg-green-50 border-l-4 border-green-500"
+                  : index % 3 === 1
+                  ? "bg-yellow-50 border-l-4 border-yellow-500"
+                  : "bg-red-50 border-l-4 border-red-500"
+              }`}
               >
                 <img
-                  src={`/src/assets/images/${tech}.png`}
-                  alt={tech}
+                  src={tech.image}
+                  alt={tech.name}
                   className="h-12 mx-auto mb-4"
                 />
                 <p className="text-center font-semibold text-gray-900">
-                  {tech}
+                  {tech.name}
                 </p>
               </div>
             ))}
