@@ -1,18 +1,22 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import PageLayout from "../components/PageLayout";
-// import { FileText, Book, Code, Settings, Server, Layout } from "lucide-react";
 import { Server, Layout } from "lucide-react";
 import ent from "../assets/images/architecture/ent.webp";
 
+// Import documents
+// import techBlueprint from "../assets/documents/ImpiloTechnologyBlueprint.docx";
+// import techStack from "../assets/documents/ImpiloTechnologyStackandOnboardingSummary.docx";
+// import dataDictionary from "../assets/EstablishmentofaNationalDataDictionaryUsingOpenConceptLaOCL.docx";
+// import techStandards from "../assets/documents/MinimumTechnicalStandardsforInteroperabilitywiththeImpiloEcosystem.docx";
+
 const Documentation = () => {
-  const techStack = {
+  const techStackData = {
     serverSide: [
       { name: "Java", description: "Core development language for backend" },
       {
         name: "Event Sourcing",
-        description:
-          "Software development pattern for capturing application state",
+        description: "Software development pattern for capturing application state",
       },
       {
         name: "Node",
@@ -54,52 +58,45 @@ const Documentation = () => {
     ],
   };
 
-  // const docSections = [
+  // const documents = [
   //   {
-  //     icon: <FileText className="h-6 w-6 text-green-600" />,
-  //     title: "Getting Started",
-  //     links: [
-  //       "Quick Start Guide",
-  //       "Installation",
-  //       "Basic Configuration",
-  //       "First Steps",
-  //     ],
-  //     color: "border-l-4 border-green-500 bg-green-50",
+  //     title: "Technology Blueprint",
+  //     file: techBlueprint,
+  //     description: "Comprehensive technical architecture and system design",
+  //     color: "border-green-500",
+  //     icon: <FileText className="w-6 h-6 text-green-600" />
   //   },
   //   {
-  //     icon: <Book className="h-6 w-6 text-yellow-600" />,
-  //     title: "User Guides",
-  //     links: [
-  //       "Patient Management",
-  //       "Clinical Services",
-  //       "Pharmacy Module",
-  //       "Reports & Analytics",
-  //     ],
-  //     color: "border-l-4 border-yellow-500 bg-yellow-50",
+  //     title: "Technology Stack & Onboarding",
+  //     file: techStack,
+  //     description: "Technical stack overview and onboarding procedures",
+  //     color: "border-yellow-500",
+  //     icon: <FileText className="w-6 h-6 text-yellow-600" />
   //   },
   //   {
-  //     icon: <Code className="h-6 w-6 text-red-600" />,
-  //     title: "API Reference",
-  //     links: [
-  //       "Authentication",
-  //       "Endpoints",
-  //       "Data Models",
-  //       "Integration Guide",
-  //     ],
-  //     color: "border-l-4 border-red-500 bg-red-50",
+  //     title: "National Data Dictionary",
+  //     file: dataDictionary,
+  //     description: "Standards for health data terminology and definitions",
+  //     color: "border-red-500",
+  //     icon: <FileText className="w-6 h-6 text-red-600" />
   //   },
   //   {
-  //     icon: <Settings className="h-6 w-6 text-green-600" />,
-  //     title: "Configuration",
-  //     links: [
-  //       "System Settings",
-  //       "User Management",
-  //       "Security",
-  //       "Customization",
-  //     ],
-  //     color: "border-l-4 border-green-500 bg-green-50",
-  //   },
+  //     title: "Technical Standards",
+  //     file: techStandards,
+  //     description: "Minimum requirements for system implementation",
+  //     color: "border-blue-500",
+  //     icon: <FileText className="w-6 h-6 text-blue-600" />
+  //   }
   // ];
+
+  // const handleDownload = (file, fileName) => {
+  //   const link = document.createElement('a');
+  //   link.href = file;
+  //   link.download = fileName;
+  //   document.body.appendChild(link);
+  //   link.click();
+  //   document.body.removeChild(link);
+  // };
 
   return (
     <PageLayout
@@ -126,64 +123,6 @@ const Documentation = () => {
 
       <main className="py-12 md:py-20 bg-gradient-to-br from-white to-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Search Bar */}
-          {/* <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-2xl mx-auto mb-16"
-          >
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search documentation..."
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-600 focus:border-green-600"
-              />
-            </div>
-          </motion.div> */}
-
-          {/* Documentation Sections */}
-          {/* <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-16"
-          >
-            {docSections.map((section, index) => (
-              <motion.div
-                key={index}
-                whileHover={{ scale: 1.02 }}
-                className={`bg-white rounded-xl shadow-lg p-6 md:p-8 ${section.color} transform hover:-translate-y-1 transition-all duration-300`}
-              >
-                <div
-                  className={`h-12 w-12 rounded-full flex items-center justify-center mb-6 
-                  ${
-                    index % 4 === 0
-                      ? "bg-green-100"
-                      : index % 4 === 1
-                      ? "bg-yellow-100"
-                      : index % 4 === 2
-                      ? "bg-red-100"
-                      : "bg-green-100"
-                  }`}
-                >
-                  {section.icon}
-                </div>
-                <h2 className="text-xl font-bold mb-4">{section.title}</h2>
-                <ul className="space-y-2">
-                  {section.links.map((link, linkIndex) => (
-                    <li key={linkIndex}>
-                      <a
-                        href="#"
-                        className="text-gray-600 hover:text-green-600 hover:underline"
-                      >
-                        {link}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </motion.div> */}
-
           {/* Technology Stack */}
           <motion.section
             initial={{ opacity: 0, y: 20 }}
@@ -203,7 +142,7 @@ const Documentation = () => {
                 </h3>
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {techStack.serverSide.map((tech, index) => (
+                {techStackData.serverSide.map((tech, index) => (
                   <motion.div
                     key={index}
                     whileHover={{ scale: 1.02 }}
@@ -227,7 +166,7 @@ const Documentation = () => {
                 </h3>
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {techStack.clientSide.map((tech, index) => (
+                {techStackData.clientSide.map((tech, index) => (
                   <motion.div
                     key={index}
                     whileHover={{ scale: 1.02 }}
@@ -276,7 +215,7 @@ const Documentation = () => {
           </motion.section>
 
           {/* Additional Resources */}
-          <motion.section
+          {/* <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="bg-gradient-to-br from-green-50 to-yellow-50 rounded-2xl p-8 md:p-12 border-l-4 border-green-500"
@@ -284,37 +223,44 @@ const Documentation = () => {
             <h2 className="text-2xl font-bold text-center mb-8">
               Additional Resources
             </h2>
-            <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-              <motion.a
-                whileHover={{ scale: 1.02 }}
-                href="#"
-                className="block p-6 bg-white rounded-xl shadow hover:shadow-lg transition-all duration-300 border-l-4 border-green-500"
-              >
-                <h3 className="text-lg font-semibold mb-2">Video Tutorials</h3>
-                <p className="text-gray-600">
-                  Learn through step-by-step video guides
-                </p>
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.02 }}
-                href="#"
-                className="block p-6 bg-white rounded-xl shadow hover:shadow-lg transition-all duration-300 border-l-4 border-yellow-500"
-              >
-                <h3 className="text-lg font-semibold mb-2">Code Examples</h3>
-                <p className="text-gray-600">
-                  Practical implementation examples
-                </p>
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.02 }}
-                href="#"
-                className="block p-6 bg-white rounded-xl shadow hover:shadow-lg transition-all duration-300 border-l-4 border-red-500"
-              >
-                <h3 className="text-lg font-semibold mb-2">Community Forums</h3>
-                <p className="text-gray-600">Get help from the community</p>
-              </motion.a>
+            <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+              {documents.map((doc, index) => (
+                <motion.div
+                  key={index}
+                  whileHover={{ scale: 1.02 }}
+                  onClick={() => handleDownload(doc.file, doc.title)}
+                  className={`cursor-pointer block p-6 bg-white rounded-xl shadow hover:shadow-lg transition-all duration-300 border-l-4 ${doc.color}`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="p-2 bg-gray-50 rounded-lg">
+                      {doc.icon}
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold mb-2">{doc.title}</h3>
+                      <p className="text-gray-600 mb-4">{doc.description}</p>
+                      <div className="flex items-center text-sm text-gray-500">
+                        <svg
+                          className="w-4 h-4 mr-2"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                          />
+                        </svg>
+                        <span>Download Document</span>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
             </div>
-          </motion.section>
+          </motion.section> */}
         </div>
       </main>
     </PageLayout>
