@@ -54,7 +54,7 @@ const Navbar = () => {
                 {link.name}
               </Link>
             ))}
-            <a
+            {/* <a
               href="https://github.com/your-repo"
               target="_blank"
               rel="noopener noreferrer"
@@ -63,7 +63,7 @@ const Navbar = () => {
               } text-${isScrolled ? 'white' : 'green-600'} px-6 py-2 rounded-full hover:opacity-90 transition-opacity`}
             >
               Get Started
-            </a>
+            </a> */}
           </div>
           
           <button 

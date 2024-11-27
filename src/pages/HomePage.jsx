@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { motion } from "framer-motion";
 import {
   CheckCircle,
   Heart,
@@ -13,87 +15,53 @@ import {
   PillIcon,
 } from "lucide-react";
 import AnimatedHero from "./AnimatedHero";
-import javascript from '../assets/images/JavaScript.png';
-import flutter from '../assets/images/Flutter.png';
-import hl7 from '../assets/images/HL7.png';
-import dart from '../assets/images/Dart.png';
-import mysql from '../assets/images/MySQL.png';
-import typescript from '../assets/images/global.png';
-import dhis2 from '../assets/images/DHIS2.png';
-import java from '../assets/images/Java.png';
+import javascript from "../assets/images/JavaScript.png";
+import flutter from "../assets/images/Flutter.png";
+import hl7 from "../assets/images/HL7.png";
+import dart from "../assets/images/Dart.png";
+import mysql from "../assets/images/MySQL.png";
+import typescript from "../assets/images/global.png";
+import dhis2 from "../assets/images/DHIS2.png";
+import java from "../assets/images/Java.png";
+
+// Partner Image Imports
+import bmgf from "../assets/images/partners/bmgf-1.webp";
+import cdc from "../assets/images/partners/CDC-logo.webp";
+import chai from "../assets/images/partners/chai.webp";
+import cordaid from "../assets/images/partners/cordaid.webp";
+import egpaf from "../assets/images/partners/egpaf.webp";
+import global from "../assets/images/partners/global.webp";
+import jf from "../assets/images/partners/jf.webp";
+import pepfar from "../assets/images/partners/pepfar.webp";
+import psh from "../assets/images/partners/psh.webp";
+import undp from "../assets/images/partners/undp2.webp";
+import unicef from "../assets/images/partners/unicef.webp";
+import who from "../assets/images/partners/who.webp";
+import worldBank from "../assets/images/partners/world-bank-logo.webp";
+import zach from "../assets/images/partners/ZACH.webp";
+import zhi from "../assets/images/partners/zhi.webp";
+import zimtech from "../assets/images/partners/zimttech.webp";
 
 const HomePage = () => {
-  const healthModules = [
-    {
-      category: "Core Services",
-      items: [
-        { name: "Client Registration", icon: <Users className="h-5 w-5" /> },
-        {
-          name: "General Consultation",
-          icon: <Stethoscope className="h-5 w-5" />,
-        },
-        {
-          name: "HIV Testing Services (HTS)",
-          icon: <Clipboard className="h-5 w-5" />,
-        },
-        {
-          name: "Antiretroviral Therapy (ART)",
-          icon: <PillIcon className="h-5 w-5" />,
-        },
-        {
-          name: "Pre-exposure prophylaxis (PrEP)",
-          icon: <Thermometer className="h-5 w-5" />,
-        },
-        {
-          name: "Sexually Transmitted Infections (STI)",
-          icon: <Activity className="h-5 w-5" />,
-        },
-      ],
-    },
-    {
-      category: "Maternal & Child Health",
-      items: [
-        { name: "Antenatal Care (ANC)", icon: <Heart className="h-5 w-5" /> },
-        { name: "Labour and Delivery", icon: <Baby className="h-5 w-5" /> },
-        {
-          name: "Postnatal care (PNC)",
-          icon: <Calendar className="h-5 w-5" />,
-        },
-        {
-          name: "Nutrition and Growth Monitoring",
-          icon: <Activity className="h-5 w-5" />,
-        },
-        { name: "Family Planning", icon: <Users className="h-5 w-5" /> },
-        {
-          name: "Vaccinations (ZEPI)",
-          icon: <Thermometer className="h-5 w-5" />,
-        },
-      ],
-    },
-    {
-      category: "Specialized Care",
-      items: [
-        {
-          name: "Tuberculosis (TB)",
-          icon: <Stethoscope className="h-5 w-5" />,
-        },
-        {
-          name: "Cervical cancer screening",
-          icon: <Clipboard className="h-5 w-5" />,
-        },
-        {
-          name: "Voluntary Medical Male Circumcision",
-          icon: <Users className="h-5 w-5" />,
-        },
-        { name: "Pharmacy", icon: <PillIcon className="h-5 w-5" /> },
-        {
-          name: "Commodities Management",
-          icon: <Clipboard className="h-5 w-5" />,
-        },
-        { name: "IMNCI", icon: <Baby className="h-5 w-5" /> },
-      ],
-    },
+  const partners = [
+    { name: "BMGF", image: bmgf },
+    { name: "CDC", image: cdc },
+    { name: "CHAI", image: chai },
+    { name: "Cordaid", image: cordaid },
+    { name: "EGPAF", image: egpaf },
+    { name: "Global Fund", image: global },
+    { name: "JF", image: jf },
+    { name: "PEPFAR", image: pepfar },
+    { name: "PSH", image: psh },
+    { name: "UNDP", image: undp },
+    { name: "UNICEF", image: unicef },
+    { name: "WHO", image: who },
+    { name: "World Bank", image: worldBank },
+    { name: "ZACH", image: zach },
+    { name: "ZHI", image: zhi },
+    { name: "ZIMTECH", image: zimtech },
   ];
+
   const techStack = [
     {
       name: "JavaScript",
@@ -129,6 +97,42 @@ const HomePage = () => {
     },
   ];
 
+  const healthModules = [
+    {
+      category: "Core Services",
+      items: [
+        { name: "Client Registration", icon: <Users className="h-5 w-5" /> },
+        { name: "General Consultation", icon: <Stethoscope className="h-5 w-5" /> },
+        { name: "HIV Testing Services (HTS)", icon: <Clipboard className="h-5 w-5" /> },
+        { name: "Antiretroviral Therapy (ART)", icon: <PillIcon className="h-5 w-5" /> },
+        { name: "Pre-exposure prophylaxis (PrEP)", icon: <Thermometer className="h-5 w-5" /> },
+        { name: "Sexually Transmitted Infections (STI)", icon: <Activity className="h-5 w-5" /> }
+      ]
+    },
+    {
+      category: "Maternal & Child Health",
+      items: [
+        { name: "Antenatal Care (ANC)", icon: <Heart className="h-5 w-5" /> },
+        { name: "Labour and Delivery", icon: <Baby className="h-5 w-5" /> },
+        { name: "Postnatal care (PNC)", icon: <Calendar className="h-5 w-5" /> },
+        { name: "Family Planning", icon: <Users className="h-5 w-5" /> },
+        { name: "Nutrition and Growth Monitoring", icon: <Activity className="h-5 w-5" /> },
+        { name: "Integrated Management of Neonatal and Childhood Illness (IMNCI)", icon: <Baby className="h-5 w-5" /> }
+      ]
+    },
+    {
+      category: "Clinical & Support Services",
+      items: [
+        { name: "Tuberculosis (TB)", icon: <Stethoscope className="h-5 w-5" /> },
+        { name: "Cervical cancer screening", icon: <Clipboard className="h-5 w-5" /> },
+        { name: "Voluntary Medical Male Circumcision", icon: <Users className="h-5 w-5" /> },
+        { name: "Pharmacy", icon: <PillIcon className="h-5 w-5" /> },
+        { name: "Commodities Management", icon: <Clipboard className="h-5 w-5" /> },
+        { name: "Vaccinations (ZEPI)", icon: <Thermometer className="h-5 w-5" /> }
+      ]
+    }
+  ];
+
   const objectives = [
     {
       icon: <Heart className="h-8 w-8 text-white" />,
@@ -158,50 +162,77 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section with Animation */}
+      <Helmet>
+        <title>Impilo - Healthcare Management System in Zimbabwe</title>
+        <meta
+          name="description"
+          content="Impilo is a comprehensive healthcare management system designed and developed by Zimbabweans for Zimbabwe's healthcare system, licensed under MoHCC."
+        />
+        <meta
+          name="keywords"
+          content="healthcare management, Zimbabwe, electronic health records, MoHCC, medical software"
+        />
+        <link rel="canonical" href="https://yourwebsite.com" />
+        <meta
+          property="og:title"
+          content="Impilo - Healthcare Management System in Zimbabwe"
+        />
+        <meta
+          property="og:description"
+          content="Comprehensive healthcare management system designed and developed by Zimbabweans for Zimbabwe's healthcare system."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://yourwebsite.com" />
+        <meta
+          property="og:image"
+          content="https://yourwebsite.com/og-image.jpg"
+        />
+      </Helmet>
+
       <AnimatedHero />
 
-      {/* Introduction */}
-      <section className="py-24 bg-gradient-to-br from-white to-yellow-50">
+      {/* Introduction Section */}
+      <section className="py-12 md:py-24 bg-gradient-to-br from-white to-yellow-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
             <div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-6 leading-tight">
+              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight">
                 Revolutionizing Healthcare Management in Zimbabwe
-              </h2>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+              </h1>
+              <p className="text-lg md:text-xl text-gray-600 mb-6 md:mb-8 leading-relaxed">
                 Impilo means life in IsiNdebele and health in IsiZulu. Our
                 system has been designed and developed by a 100% Zimbabwean
                 technical team, licensed under the Ministry of Health and Child
                 Care (MoHCC).
               </p>
-              <div className="grid grid-cols-2 gap-6">
-                <div className="bg-green-50 p-6 rounded-xl">
-                  <div className="text-3xl font-bold text-green-600 mb-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                <div className="bg-green-50 p-4 md:p-6 rounded-xl">
+                  <div className="text-2xl md:text-3xl font-bold text-green-600 mb-2">
                     100%
                   </div>
                   <div className="text-gray-700">Zimbabwean Team</div>
                 </div>
-                <div className="bg-yellow-50 p-6 rounded-xl">
-                  <div className="text-3xl font-bold text-yellow-600 mb-2">
+                <div className="bg-yellow-50 p-4 md:p-6 rounded-xl">
+                  <div className="text-2xl md:text-3xl font-bold text-yellow-600 mb-2">
                     24/7
                   </div>
                   <div className="text-gray-700">Support Available</div>
                 </div>
               </div>
             </div>
-            <div className="relative">
+            <div className="relative mt-8 md:mt-0">
               <img
                 src="/src/assets/images/1.png"
-                alt="Healthcare in Zimbabwe"
-                className="rounded-2xl shadow-2xl"
+                alt="Healthcare professionals using Impilo system in Zimbabwe"
+                className="rounded-2xl shadow-2xl w-full"
+                loading="lazy"
               />
-              <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg">
-                <div className="flex items-center gap-4">
-                  <CheckCircle className="h-8 w-8 text-green-600" />
+              <div className="absolute -bottom-4 -left-4 bg-white p-3 md:p-4 rounded-xl shadow-lg">
+                <div className="flex items-center gap-3 md:gap-4">
+                  <CheckCircle className="h-6 w-6 md:h-8 md:w-8 text-green-600" />
                   <div>
                     <div className="font-semibold">MoHCC Licensed</div>
-                    <div className="text-sm text-gray-600">
+                    <div className="text-xs md:text-sm text-gray-600">
                       Official Certification
                     </div>
                   </div>
@@ -213,28 +244,29 @@ const HomePage = () => {
       </section>
 
       {/* Modules Grid */}
-      <section className="py-24 bg-gradient-to-br from-green-50 to-white">
+      <section className="py-12 md:py-24 bg-gradient-to-br from-green-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-8 md:mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Comprehensive Health Modules
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto flex items-center">
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto flex flex-col md:flex-row items-center justify-center gap-4">
               Our integrated system provides a complete suite of healthcare
               management modules
               <img
                 src="/src/assets/images/hea.gif"
-                alt="Healthcare in Zimbabwe"
-                className="rounded-2xl"
+                alt="Healthcare modules illustration"
+                className="rounded-2xl w-24 md:w-32"
+                loading="lazy"
               />
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid gap-6 md:grid-cols-3 md:gap-8">
             {healthModules.map((category, idx) => (
               <div
                 key={idx}
-                className={`bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-all 
+                className={`bg-white rounded-xl shadow-lg p-6 md:p-8 hover:shadow-xl transition-all 
                 ${
                   idx === 0
                     ? "border-l-4 border-green-500"
@@ -243,10 +275,10 @@ const HomePage = () => {
                     : "border-l-4 border-red-500"
                 }`}
               >
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">
+                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4 md:mb-6">
                   {category.category}
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-3 md:space-y-4">
                   {category.items.map((item, itemIdx) => (
                     <div
                       key={itemIdx}
@@ -255,7 +287,7 @@ const HomePage = () => {
                       <div className="h-8 w-8 rounded-full bg-green-50 flex items-center justify-center text-green-600">
                         {item.icon}
                       </div>
-                      <span>{item.name}</span>
+                      <span className="text-sm md:text-base">{item.name}</span>
                     </div>
                   ))}
                 </div>
@@ -266,75 +298,39 @@ const HomePage = () => {
       </section>
 
       {/* Objectives */}
-      <section className="py-24 bg-gradient-to-br from-yellow-400 to-green-600 relative overflow-hidden">
+      <section className="py-12 md:py-24 bg-gradient-to-br from-yellow-400 to-green-600 relative overflow-hidden">
         <div className="absolute inset-0">
           <img
             src="/api/placeholder/1920/1080"
-            alt="Pattern"
+            alt="Pattern background"
             className="w-full h-full object-cover opacity-10"
+            loading="lazy"
           />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-white mb-4">
+          <div className="text-center mb-8 md:mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
               Our Objectives
             </h2>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto">
               Driving healthcare innovation and accessibility across Zimbabwe
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 md:gap-8">
             {objectives.map((objective, idx) => (
               <div
                 key={idx}
-                className="bg-white/10 backdrop-blur-lg rounded-xl p-8 hover:bg-white/20 transition-all border border-white/20"
+                className="bg-white/10 backdrop-blur-lg rounded-xl p-6 md:p-8 hover:bg-white/20 transition-all border border-white/20"
               >
-                <div className="bg-white/10 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                <div className="bg-white/10 rounded-full w-12 h-12 md:w-16 md:h-16 flex items-center justify-center mb-4 md:mb-6">
                   {objective.icon}
                 </div>
-                <h3 className="text-xl font-bold text-white mb-4">
+                <h3 className="text-lg md:text-xl font-bold text-white mb-3 md:mb-4">
                   {objective.title}
                 </h3>
-                <p className="text-white/90">{objective.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Technology Stack */}
-      <section className="py-24 bg-gradient-to-br from-white to-green-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Built with Modern Technology
-            </h2>
-            <p className="text-xl text-gray-600">
-              Powered by industry-leading technologies
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {techStack.map((tech, index) => (
-              <div
-                key={index}
-                className={`p-8 rounded-xl hover:shadow-lg transition-all transform hover:-translate-y-1 duration-300
-              ${
-                index % 3 === 0
-                  ? "bg-green-50 border-l-4 border-green-500"
-                  : index % 3 === 1
-                  ? "bg-yellow-50 border-l-4 border-yellow-500"
-                  : "bg-red-50 border-l-4 border-red-500"
-              }`}
-              >
-                <img
-                  src={tech.image}
-                  alt={tech.name}
-                  className="h-12 mx-auto mb-4"
-                />
-                <p className="text-center font-semibold text-gray-900">
-                  {tech.name}
+                <p className="text-sm md:text-base text-white/90">
+                  {objective.description}
                 </p>
               </div>
             ))}
@@ -342,67 +338,155 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Partners */}
-      <section className="py-24 bg-gradient-to-br from-red-50 to-yellow-50">
+      {/* Technology Stack - Animated */}
+      <section className="py-12 md:py-24 bg-gradient-to-br from-white to-green-50 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Built with Modern Technology
+            </h2>
+            <p className="text-lg md:text-xl text-gray-600">
+              Powered by industry-leading technologies for optimal performance
+            </p>
+          </motion.div>
+
+          <div className="relative">
+            <div className="flex overflow-hidden">
+              <div className="animate-scroll-left flex gap-8 py-4">
+                {[...techStack, ...techStack].map((tech, index) => (
+                  <motion.div
+                    key={index}
+                    whileHover={{ scale: 1.05 }}
+                    className="flex-shrink-0 w-48 h-48 bg-white rounded-xl p-6 shadow-lg"
+                  >
+                    <div className="h-full flex flex-col items-center justify-center gap-4">
+                      <img
+                        src={tech.image}
+                        alt={`${tech.name} logo`}
+                        className="h-16 w-16 object-contain"
+                        loading="lazy"
+                      />
+                      <p className="text-center font-semibold text-gray-900">
+                        {tech.name}
+                      </p>
+                      <motion.div
+                        className="w-full h-1 bg-green-500 rounded"
+                        initial={{ width: 0 }}
+                        whileInView={{ width: "100%" }}
+                        transition={{ duration: 1 }}
+                      />
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Partners - Interactive Carousel */}
+      <section className="py-12 md:py-24 bg-gradient-to-br from-red-50 to-yellow-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Our Partners
             </h2>
-            <p className="text-xl text-gray-600">
-              Working together to improve healthcare in Zimbabwe
+            <p className="text-lg md:text-xl text-gray-600">
+              Collaborating with leading organizations to improve healthcare in
+              Zimbabwe
             </p>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              "Global-Fund",
-              "PEPFAR",
-              "CDC",
-              "BMGF",
-              "ZIMTTECH",
-              "UNDP",
-              "WHO",
-              "UNICEF",
-            ].map((partner, index) => (
-              <div
-                key={index}
-                className="bg-white p-8 rounded-xl shadow hover:shadow-lg transition-all"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            {partners.map((partner, index) => (
+              <motion.div
+                key={partner.name}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.1 }}
+                whileHover={{
+                  scale: 1.05,
+                  boxShadow:
+                    "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+                }}
+                className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300"
               >
-                <img
-                  src={`/src/assets/images/${partner}.png`}
-                  alt={partner}
-                  className="h-12 mx-auto grayscale hover:grayscale-0 transition-all"
-                />
-              </div>
+                <div className="relative overflow-hidden p-8 md:p-10 group min-h-[160px] flex items-center justify-center">
+                  <img
+                    src={partner.image}
+                    alt={`${partner.name} logo`}
+                    className="w-full max-w-[200px] h-[80px] md:h-[100px] object-contain transition-all duration-300 hover:grayscale filter-none"
+                    loading="lazy"
+                  />
+                  <motion.div
+                    className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-green-500 to-yellow-500"
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    transition={{ duration: 0.8 }}
+                  />
+                  <div className="absolute bottom-2 text-sm text-gray-600 text-center w-full">
+                    {partner.name}
+                  </div>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Call to Action */}
-      <section className="py-24 bg-gradient-to-br from-yellow-500 to-green-600">
+      <section className="py-12 md:py-24 bg-gradient-to-br from-yellow-500 to-green-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-12 border-4 border-white">
-            <h2 className="text-4xl font-bold text-white mb-6">
+          <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 md:p-12 border-2 md:border-4 border-white">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 md:mb-6">
               Join Our Open Source Community
             </h2>
-            <p className="text-xl text-white mb-8">
+            <p className="text-lg md:text-xl text-white mb-6 md:mb-8">
               Contribute to an Electronic Health Record Management System with
               the potential to help improve lives in Zimbabwe
             </p>
-            <div className="flex flex-wrap justify-center gap-6">
-              <Link
-                to="/community"
-                className="bg-white text-green-800 px-8 py-4 rounded-full text-lg font-semibold 
-                         hover:bg-yellow-50 transition-all transform hover:scale-105"
-              >
-                Get Involved
-              </Link>
-            </div>
+            <Link
+              to="/community"
+              className="inline-block bg-white text-green-800 px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg font-semibold 
+                       hover:bg-yellow-50 transition-all transform hover:scale-105"
+            >
+              Get Involved
+            </Link>
           </div>
         </div>
       </section>
+
+      {/* Add these styles to your global CSS */}
+      <style>
+        {`
+          @keyframes scroll {
+            0% {
+              transform: translateX(0);
+            }
+            100% {
+              transform: translateX(-50%);
+            }
+          }
+
+          .animate-scroll-left {
+            animation: scroll 30s linear infinite;
+          }
+
+          .animate-scroll-left:hover {
+            animation-play-state: paused;
+          }
+        `}
+      </style>
     </div>
   );
 };
