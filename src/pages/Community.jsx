@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unescaped-entities */
 import { Users, Code, MessageSquare, Heart, Building, Users2, Landmark, UserCircle, UserCheck } from 'lucide-react';
 import PageLayout from '../components/PageLayout';
 
