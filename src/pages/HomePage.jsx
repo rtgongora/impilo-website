@@ -20,9 +20,11 @@ import flutter from "../assets/images/Flutter.png";
 import hl7 from "../assets/images/HL7.png";
 import dart from "../assets/images/Dart.png";
 import mysql from "../assets/images/MySQL.png";
-import typescript from "../assets/images/global.png";
+import typescript from "../assets/images/techstack/ts.webp";
 import dhis2 from "../assets/images/DHIS2.png";
-import java from "../assets/images/Java.png";
+import java from "../assets/images/techstack/java-logo-1.webp";
+import kafka from "../assets/images/techstack/kafka.webp";
+
 
 // Partner Image Imports
 import bmgf from "../assets/images/partners/bmgf-1.webp";
@@ -95,6 +97,10 @@ const HomePage = () => {
       name: "Java",
       image: java,
     },
+    {
+      name: "Kafka",
+      image: kafka,
+    }
   ];
 
   const healthModules = [
@@ -102,35 +108,74 @@ const HomePage = () => {
       category: "Core Services",
       items: [
         { name: "Client Registration", icon: <Users className="h-5 w-5" /> },
-        { name: "General Consultation", icon: <Stethoscope className="h-5 w-5" /> },
-        { name: "HIV Testing Services (HTS)", icon: <Clipboard className="h-5 w-5" /> },
-        { name: "Antiretroviral Therapy (ART)", icon: <PillIcon className="h-5 w-5" /> },
-        { name: "Pre-exposure prophylaxis (PrEP)", icon: <Thermometer className="h-5 w-5" /> },
-        { name: "Sexually Transmitted Infections (STI)", icon: <Activity className="h-5 w-5" /> }
-      ]
+        {
+          name: "General Consultation",
+          icon: <Stethoscope className="h-5 w-5" />,
+        },
+        {
+          name: "HIV Testing Services (HTS)",
+          icon: <Clipboard className="h-5 w-5" />,
+        },
+        {
+          name: "Antiretroviral Therapy (ART)",
+          icon: <PillIcon className="h-5 w-5" />,
+        },
+        {
+          name: "Pre-exposure prophylaxis (PrEP)",
+          icon: <Thermometer className="h-5 w-5" />,
+        },
+        {
+          name: "Sexually Transmitted Infections (STI)",
+          icon: <Activity className="h-5 w-5" />,
+        },
+      ],
     },
     {
       category: "Maternal & Child Health",
       items: [
         { name: "Antenatal Care (ANC)", icon: <Heart className="h-5 w-5" /> },
         { name: "Labour and Delivery", icon: <Baby className="h-5 w-5" /> },
-        { name: "Postnatal care (PNC)", icon: <Calendar className="h-5 w-5" /> },
+        {
+          name: "Postnatal care (PNC)",
+          icon: <Calendar className="h-5 w-5" />,
+        },
         { name: "Family Planning", icon: <Users className="h-5 w-5" /> },
-        { name: "Nutrition and Growth Monitoring", icon: <Activity className="h-5 w-5" /> },
-        { name: "Integrated Management of Neonatal and Childhood Illness (IMNCI)", icon: <Baby className="h-5 w-5" /> }
-      ]
+        {
+          name: "Nutrition and Growth Monitoring",
+          icon: <Activity className="h-5 w-5" />,
+        },
+        {
+          name: "Integrated Management of Neonatal and Childhood Illness (IMNCI)",
+          icon: <Baby className="h-5 w-5" />,
+        },
+      ],
     },
     {
       category: "Clinical & Support Services",
       items: [
-        { name: "Tuberculosis (TB)", icon: <Stethoscope className="h-5 w-5" /> },
-        { name: "Cervical cancer screening", icon: <Clipboard className="h-5 w-5" /> },
-        { name: "Voluntary Medical Male Circumcision", icon: <Users className="h-5 w-5" /> },
+        {
+          name: "Tuberculosis (TB)",
+          icon: <Stethoscope className="h-5 w-5" />,
+        },
+        {
+          name: "Cervical cancer screening",
+          icon: <Clipboard className="h-5 w-5" />,
+        },
+        {
+          name: "Voluntary Medical Male Circumcision",
+          icon: <Users className="h-5 w-5" />,
+        },
         { name: "Pharmacy", icon: <PillIcon className="h-5 w-5" /> },
-        { name: "Commodities Management", icon: <Clipboard className="h-5 w-5" /> },
-        { name: "Vaccinations (ZEPI)", icon: <Thermometer className="h-5 w-5" /> }
-      ]
-    }
+        {
+          name: "Commodities Management",
+          icon: <Clipboard className="h-5 w-5" />,
+        },
+        {
+          name: "Vaccinations (ZEPI)",
+          icon: <Thermometer className="h-5 w-5" />,
+        },
+      ],
+    },
   ];
 
   const objectives = [
@@ -338,7 +383,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Technology Stack - Animated */}
+      {/* Technology Stack - Animated with Larger Images */}
       <section className="py-12 md:py-24 bg-gradient-to-br from-white to-green-50 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -362,16 +407,18 @@ const HomePage = () => {
                   <motion.div
                     key={index}
                     whileHover={{ scale: 1.05 }}
-                    className="flex-shrink-0 w-48 h-48 bg-white rounded-xl p-6 shadow-lg"
+                    className="flex-shrink-0 w-64 h-64 bg-white rounded-xl p-8 shadow-lg" // Increased from w-48 h-48
                   >
                     <div className="h-full flex flex-col items-center justify-center gap-4">
                       <img
                         src={tech.image}
                         alt={`${tech.name} logo`}
-                        className="h-16 w-16 object-contain"
+                        className="h-32 w-32 object-contain" // Increased from h-16 w-16
                         loading="lazy"
                       />
-                      <p className="text-center font-semibold text-gray-900">
+                      <p className="text-center font-semibold text-gray-900 text-lg">
+                        {" "}
+                        {/* Increased text size */}
                         {tech.name}
                       </p>
                       <motion.div
@@ -388,7 +435,6 @@ const HomePage = () => {
           </div>
         </div>
       </section>
-
       {/* Partners - Interactive Carousel */}
       <section className="py-12 md:py-24 bg-gradient-to-br from-red-50 to-yellow-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
