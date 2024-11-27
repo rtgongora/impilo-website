@@ -24,18 +24,17 @@ import typescript from "../assets/images/techstack/ts.webp";
 import dhis2 from "../assets/images/DHIS2.png";
 import java from "../assets/images/techstack/java-logo-1.webp";
 import kafka from "../assets/images/techstack/kafka.webp";
-import gih from '../assets/images/hea.gif'
-
+import gih from "../assets/images/hea.gif";
 
 // Partner Image Imports
 import bmgf from "../assets/images/partners/bmgf-1.webp";
-import cdc from "../assets/images/partners/CDC-logo.webp";
+import pepfar from "../assets/images/partners/pepfar.webp";
 import chai from "../assets/images/partners/chai.webp";
 import cordaid from "../assets/images/partners/cordaid.webp";
 import egpaf from "../assets/images/partners/egpaf.webp";
 import global from "../assets/images/partners/global.webp";
 import jf from "../assets/images/partners/jf.webp";
-import pepfar from "../assets/images/partners/pepfar.webp";
+import cdc from "../assets/images/partners/CDC-logo.webp";
 import psh from "../assets/images/partners/psh.webp";
 import undp from "../assets/images/partners/undp2.webp";
 import unicef from "../assets/images/partners/unicef.webp";
@@ -44,18 +43,18 @@ import worldBank from "../assets/images/partners/world-bank-logo.webp";
 import zach from "../assets/images/partners/ZACH.webp";
 import zhi from "../assets/images/partners/zhi.webp";
 import zimtech from "../assets/images/partners/zimttech.webp";
-import one from '../assets/images/1.png'
+import one from "../assets/images/1.png";
 
 const HomePage = () => {
   const partners = [
     { name: "BMGF", image: bmgf },
-    { name: "CDC", image: cdc },
+    { name: "PEPFAR", image: pepfar },
     { name: "CHAI", image: chai },
     { name: "Cordaid", image: cordaid },
     { name: "EGPAF", image: egpaf },
     { name: "Global Fund", image: global },
     { name: "JF", image: jf },
-    { name: "PEPFAR", image: pepfar },
+    { name: "CDC", image: cdc },
     { name: "PSH", image: psh },
     { name: "UNDP", image: undp },
     { name: "UNICEF", image: unicef },
@@ -102,7 +101,7 @@ const HomePage = () => {
     {
       name: "Kafka",
       image: kafka,
-    }
+    },
   ];
 
   const healthModules = [
@@ -230,7 +229,6 @@ const HomePage = () => {
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://impilo.mohcc.gov.zw" />
-  
       </Helmet>
 
       <AnimatedHero />

@@ -181,7 +181,7 @@ const AnimatedHero = () => {
           >
              <img src={impilo} alt="Impilo Logo" className="h-16" />
             <h1 className="text-7xl font-bold text-white mb-6 leading-tight">
-              Impilo Electronic Health Records
+            Empowering Health Systems with Digital Precision
             </h1>
           </motion.div>
 
