@@ -1,14 +1,14 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import PageLayout from "../components/PageLayout";
-import { Server, Layout } from "lucide-react";
+import { Server, Layout, FileText } from "lucide-react";
 import ent from "../assets/images/architecture/ent.webp";
+import onedoc from '../assets/documents/EstablishmentofaNationalDataDictionaryUsingOpenConceptLaOCL.docx';
+import twodoc from '../assets/documents/ImpiloTechnologyBlueprint.docx';
+import threedoc from '../assets/documents/ImpiloTechnologyStackandOnboardingSummary.docx';
+import fourDoc from '../assets/documents/ImpiloTechnologyBlueprint.docx'
 
-// Import documents
-// import techBlueprint from "../assets/documents/ImpiloTechnologyBlueprint.docx";
-// import techStack from "../assets/documents/ImpiloTechnologyStackandOnboardingSummary.docx";
-// import dataDictionary from "../assets/EstablishmentofaNationalDataDictionaryUsingOpenConceptLaOCL.docx";
-// import techStandards from "../assets/documents/MinimumTechnicalStandardsforInteroperabilitywiththeImpiloEcosystem.docx";
+
 
 const Documentation = () => {
   const techStackData = {
@@ -58,45 +58,45 @@ const Documentation = () => {
     ],
   };
 
-  // const documents = [
-  //   {
-  //     title: "Technology Blueprint",
-  //     file: techBlueprint,
-  //     description: "Comprehensive technical architecture and system design",
-  //     color: "border-green-500",
-  //     icon: <FileText className="w-6 h-6 text-green-600" />
-  //   },
-  //   {
-  //     title: "Technology Stack & Onboarding",
-  //     file: techStack,
-  //     description: "Technical stack overview and onboarding procedures",
-  //     color: "border-yellow-500",
-  //     icon: <FileText className="w-6 h-6 text-yellow-600" />
-  //   },
-  //   {
-  //     title: "National Data Dictionary",
-  //     file: dataDictionary,
-  //     description: "Standards for health data terminology and definitions",
-  //     color: "border-red-500",
-  //     icon: <FileText className="w-6 h-6 text-red-600" />
-  //   },
-  //   {
-  //     title: "Technical Standards",
-  //     file: techStandards,
-  //     description: "Minimum requirements for system implementation",
-  //     color: "border-blue-500",
-  //     icon: <FileText className="w-6 h-6 text-blue-600" />
-  //   }
-  // ];
+  const documents = [
+    {
+      title: "Technology Blueprint",
+      path: fourDoc,
+      description: "Comprehensive technical architecture and system design",
+      color: "border-green-500",
+      icon: <FileText className="w-6 h-6 text-green-600" />
+    },
+    {
+      title: "Technology Stack & Onboarding",
+      path: threedoc,
+      description: "Technical stack overview and onboarding procedures",
+      color: "border-yellow-500",
+      icon: <FileText className="w-6 h-6 text-yellow-600" />
+    },
+    {
+      title: "National Data Dictionary",
+      path: onedoc,
+      description: "Standards for health data terminology and definitions",
+      color: "border-red-500",
+      icon: <FileText className="w-6 h-6 text-red-600" />
+    },
+    {
+      title: "Technical Standards",
+      path: twodoc,
+      description: "Minimum requirements for system implementation",
+      color: "border-blue-500",
+      icon: <FileText className="w-6 h-6 text-blue-600" />
+    }
+  ];
 
-  // const handleDownload = (file, fileName) => {
-  //   const link = document.createElement('a');
-  //   link.href = file;
-  //   link.download = fileName;
-  //   document.body.appendChild(link);
-  //   link.click();
-  //   document.body.removeChild(link);
-  // };
+  const handleDownload = (path) => {
+    const link = document.createElement("a");
+    link.href = path; // Dynamic path
+    link.download = path.split("/").pop(); // Extract filename from path
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   return (
     <PageLayout
@@ -215,7 +215,7 @@ const Documentation = () => {
           </motion.section>
 
           {/* Additional Resources */}
-          {/* <motion.section
+          <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="bg-gradient-to-br from-green-50 to-yellow-50 rounded-2xl p-8 md:p-12 border-l-4 border-green-500"
@@ -228,7 +228,7 @@ const Documentation = () => {
                 <motion.div
                   key={index}
                   whileHover={{ scale: 1.02 }}
-                  onClick={() => handleDownload(doc.file, doc.title)}
+                  onClick={() => handleDownload(doc.path, `${doc.title}.docx`)}
                   className={`cursor-pointer block p-6 bg-white rounded-xl shadow hover:shadow-lg transition-all duration-300 border-l-4 ${doc.color}`}
                 >
                   <div className="flex items-start gap-4">
@@ -260,7 +260,7 @@ const Documentation = () => {
                 </motion.div>
               ))}
             </div>
-          </motion.section> */}
+          </motion.section>
         </div>
       </main>
     </PageLayout>

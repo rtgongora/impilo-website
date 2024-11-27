@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import one from '../assets/images/10.png';
 import two from '../assets/images/13.png';
 import three from '../assets/images/1.png';
-import impilo from '../assets/images/impilo.png'
+import impilo from '../assets/logo/impilo.svg'
 
 const AnimatedHero = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -41,7 +41,7 @@ const AnimatedHero = () => {
           </defs>
           
           {/* Animated DNA Helix */}
-       {/*    <motion.g
+         <motion.g
             initial={{ rotate: 0 }}
             animate={{ rotate: 360 }}
             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
@@ -49,7 +49,7 @@ const AnimatedHero = () => {
             <path d="M500 200C300 400 700 600 500 800" stroke="url(#grad1)" strokeWidth="20" fill="none" filter="url(#glow)" />
             <path d="M500 200C700 400 300 600 500 800" stroke="url(#grad1)" strokeWidth="20" fill="none" filter="url(#glow)" />
             
-            {/* Connection nodes }
+             {/* Connection nodes  */}
             {[...Array(5)].map((_, i) => (
               <circle key={i} cx={500 + Math.sin(i * Math.PI / 2) * 100} cy={300 + i * 100} r="15" 
                       fill="#4ade80" filter="url(#glow)" />
@@ -70,7 +70,7 @@ const AnimatedHero = () => {
             </linearGradient>
           </defs>
           
-          {/* Animated Heart Monitor */}
+          {/* Animated Heart Monitor */
           <motion.path
             d="M100 500 L200 500 L250 200 L300 800 L350 500 L400 500 L450 400 L500 600 L550 500 L900 500"
             stroke="url(#grad2)"
@@ -82,7 +82,7 @@ const AnimatedHero = () => {
             transition={{ duration: 2, repeat: Infinity }}
           />
           
-          {/* Pulsing Circles */}
+          /* Pulsing Circles */}
           {[...Array(3)].map((_, i) => (
             <motion.circle
               key={i}
