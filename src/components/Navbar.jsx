@@ -31,13 +31,24 @@ const Navbar = () => {
   return (
     <nav className={`fixed w-full z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'bg-white/95 backdrop-blur-md shadow-lg' 
-        : 'bg-white/80 backdrop-blur-sm'
+        ? 'bg-white shadow-lg' 
+        : 'bg-white/95'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          <Link to="/" className="flex items-center space-x-3">
-            <img src={home} alt="Impilo Logo" className="w-16 h-16 object-contain" />
+          <Link 
+            to="/" 
+            className="flex items-center space-x-3 relative group"
+          >
+            <div className={`
+              absolute inset-0 rounded-lg transition-all duration-300 group-hover:bg-green-50
+              ${isScrolled ? 'bg-white shadow-md' : 'bg-white/80'}
+            `} />
+            <img 
+              src={home} 
+              alt="Impilo Logo" 
+              className="w-16 h-16 object-contain relative z-10 transition-transform duration-300 group-hover:scale-105" 
+            />
           </Link>
           
           <div className="hidden md:flex items-center space-x-1">

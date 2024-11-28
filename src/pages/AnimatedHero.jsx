@@ -7,69 +7,43 @@ import two from '../assets/images/13.png';
 import three from '../assets/images/1.png';
 import four from '../assets/images/4.jpg';
 import five from '../assets/images/engage.jpg';
-
-import impilo from '../assets/logo/impilo.svg'
+import impilo from '../assets/logo/impilo.svg';
 
 const AnimatedHero = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  // Handle window resize
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const backgrounds = [
     {
       element: <img src={one} className="w-full h-full object-cover" alt="Health Tech" />,
-      position: 'left'
+      position: isMobile ? 'center' : 'left'
     },
     {
       element: <img src={two} className="w-full h-full object-cover" alt="Health Tech" />,
-      position: 'up'
+      position: isMobile ? 'center' : 'up'
     },
     {
       element: <img src={three} className="w-full h-full object-cover" alt="Health Tech" />,
-      position: 'diagonal'
+      position: isMobile ? 'center' : 'diagonal'
     },
     {
       element: <img src={four} className="w-full h-full object-cover" alt="Health Tech" />,
-      position: 'diagonal'
+      position: isMobile ? 'center' : 'diagonal'
     },
     {
       element: <img src={five} className="w-full h-full object-cover" alt="Health Tech" />,
-      position: 'diagonal'
+      position: isMobile ? 'center' : 'diagonal'
     },
-    //{
-      // element: (
-      //   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" className="w-full h-full">
-      //     <defs>
-      //       <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-      //         <stop offset="0%" style={{ stopColor: '#22c55e', stopOpacity: 0.3 }} />
-      //         <stop offset="100%" style={{ stopColor: '#16a34a', stopOpacity: 0.6 }} />
-      //       </linearGradient>
-      //       <filter id="glow">
-      //         <feGaussianBlur stdDeviation="3" result="blur" />
-      //         <feMerge>
-      //           <feMergeNode in="blur" />
-      //           <feMergeNode in="SourceGraphic" />
-      //         </feMerge>
-      //       </filter>
-      //     </defs>
-         
-      //    <motion.g
-      //       initial={{ rotate: 0 }}
-      //       animate={{ rotate: 360 }}
-      //       transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-      //     >
-      //       <path d="M500 200C300 400 700 600 500 800" stroke="url(#grad1)" strokeWidth="20" fill="none" filter="url(#glow)" />
-      //       <path d="M500 200C700 400 300 600 500 800" stroke="url(#grad1)" strokeWidth="20" fill="none" filter="url(#glow)" />
-            
-      //        {/* Connection nodes  */}
-      //       {[...Array(5)].map((_, i) => (
-      //         <circle key={i} cx={500 + Math.sin(i * Math.PI / 2) * 100} cy={300 + i * 100} r="15" 
-      //                 fill="#4ade80" filter="url(#glow)" />
-      //       ))}
-      //     </motion.g> 
-
-      //   </svg>
-      // ),
-    //   position: "right"
-    // },
     {
       element: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" className="w-full h-full">
@@ -78,13 +52,19 @@ const AnimatedHero = () => {
               <stop offset="0%" style={{ stopColor: '#22c55e', stopOpacity: 0.8 }} />
               <stop offset="100%" style={{ stopColor: '#16a34a', stopOpacity: 0.3 }} />
             </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
           </defs>
           
-          {/* Animated Heart Monitor */
           <motion.path
             d="M100 500 L200 500 L250 200 L300 800 L350 500 L400 500 L450 400 L500 600 L550 500 L900 500"
             stroke="url(#grad2)"
-            strokeWidth="8"
+            strokeWidth={isMobile ? "4" : "8"}
             fill="none"
             filter="url(#glow)"
             initial={{ pathLength: 0, opacity: 0 }}
@@ -92,13 +72,12 @@ const AnimatedHero = () => {
             transition={{ duration: 2, repeat: Infinity }}
           />
           
-          /* Pulsing Circles */}
           {[...Array(3)].map((_, i) => (
             <motion.circle
               key={i}
               cx={300 + i * 200}
               cy="500"
-              r="30"
+              r={isMobile ? "20" : "30"}
               fill="#22c55e"
               filter="url(#glow)"
               initial={{ scale: 0.8, opacity: 0.3 }}
@@ -122,51 +101,36 @@ const AnimatedHero = () => {
 
   const imageVariants = {
     enter: (direction) => ({
-      x: direction === "right" ? 1000 : direction === "left" ? -1000 : 0,
-      y: direction === "up" ? 1000 : direction === "diagonal" ? 1000 : 0,
+      x: isMobile ? 0 : direction === "right" ? 1000 : direction === "left" ? -1000 : 0,
+      y: isMobile ? 50 : direction === "up" ? 1000 : direction === "diagonal" ? 1000 : 0,
       opacity: 0,
-      scale: direction === "center" ? 1.5 : 0.5,
-      rotate: getRotation(direction),
+      scale: direction === "center" ? 1.1 : isMobile ? 1 : 0.5,
     }),
     center: {
       x: 0,
       y: 0,
       opacity: 1,
       scale: 1,
-      rotate: 0,
       transition: {
-        duration: 1.2,
+        duration: isMobile ? 0.8 : 1.2,
         type: "spring",
-        stiffness: 30,
-        damping: 15,
+        stiffness: isMobile ? 50 : 30,
+        damping: isMobile ? 20 : 15,
       },
     },
     exit: (direction) => ({
-      x: direction === "right" ? -1000 : direction === "left" ? 1000 : 0,
-      y: direction === "up" ? -1000 : direction === "diagonal" ? -1000 : 0,
+      x: isMobile ? 0 : direction === "right" ? -1000 : direction === "left" ? 1000 : 0,
+      y: isMobile ? -50 : direction === "up" ? -1000 : direction === "diagonal" ? -1000 : 0,
       opacity: 0,
-      scale: direction === "center" ? 0.5 : 1.5,
-      rotate: getRotation(direction) * -1,
+      scale: direction === "center" ? 0.9 : isMobile ? 1 : 1.5,
       transition: {
-        duration: 1,
+        duration: isMobile ? 0.5 : 1,
       },
     }),
   };
 
-  function getRotation(direction) {
-    switch (direction) {
-      case "right": return 45;
-      case "left": return -45;
-      case "up": return 0;
-      case "diagonal": return 135;
-      default: return 0;
-    }
-  }
-
-
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-green-900 to-green-800">
-      {/* Animated Background Patterns */}
       <AnimatePresence mode="wait">
         <motion.div
           key={currentImageIndex}
@@ -181,41 +145,39 @@ const AnimatedHero = () => {
         </motion.div>
       </AnimatePresence>
 
-      {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-32">
         <div className="max-w-3xl">
           <motion.div
-            initial={{ x: -100, opacity: 0 }}
+            initial={{ x: -50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
           >
-             <img src={impilo} alt="Impilo Logo" className="h-16" />
-            <h1 className="text-7xl font-bold text-white mb-6 leading-tight">
-            Empowering Health Systems with Digital Precision
+            <img src={impilo} alt="Impilo Logo" className="h-12 md:h-16 mb-6" />
+            <h1 className="text-4xl md:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight">
+              Empowering Health Systems with Digital Precision
             </h1>
           </motion.div>
 
           <motion.div
-            initial={{ x: -100, opacity: 0 }}
+            initial={{ x: -50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 1, delay: 0.4 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
           >
-            <p className="text-2xl text-green-50 mb-12 leading-relaxed">
-              Empowering Healthcare in Zimbabwe through Modern Technology and
-              Innovation
+            <p className="text-lg md:text-2xl text-green-50 mb-8 md:mb-12 leading-relaxed">
+              Empowering Healthcare in Zimbabwe through Modern Technology and Innovation
             </p>
           </motion.div>
 
           <motion.div
-            className="flex gap-6"
-            initial={{ y: 50, opacity: 0 }}
+            className="flex flex-col sm:flex-row gap-4 sm:gap-6"
+            initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 1, delay: 0.6 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
           >
             <Link
               to="/about"
-              className="bg-white text-green-800 px-8 py-4 rounded-full text-lg font-semibold 
-                       hover:bg-green-50 transition-all transform hover:scale-105 flex items-center group"
+              className="bg-white text-green-800 px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg font-semibold 
+                       hover:bg-green-50 transition-all transform hover:scale-105 flex items-center justify-center group"
             >
               Get Started
               <motion.div
@@ -224,13 +186,13 @@ const AnimatedHero = () => {
                 animate={{ x: [0, 5, 0] }}
                 transition={{ repeat: Infinity, duration: 1.5 }}
               >
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
               </motion.div>
             </Link>
             <Link
               to="/community"
-              className="border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold 
-                       hover:bg-white/10 transition-all transform hover:scale-105"
+              className="border-2 border-white text-white px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg 
+                       font-semibold hover:bg-white/10 transition-all transform hover:scale-105 text-center"
             >
               Join Community
             </Link>
@@ -238,9 +200,8 @@ const AnimatedHero = () => {
         </div>
       </div>
 
-      {/* Animated Scroll Indicator */}
       <motion.div
-        className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-6 md:bottom-10 left-1/2 transform -translate-x-1/2"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
@@ -253,7 +214,7 @@ const AnimatedHero = () => {
           },
         }}
       >
-        <ChevronDown className="h-8 w-8 text-white" />
+        <ChevronDown className="h-6 w-6 md:h-8 md:w-8 text-white" />
       </motion.div>
     </section>
   );
