@@ -5,8 +5,11 @@ import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import Features from "./pages/Features";
 import Community from "./pages/Community";
+import Technical from "./pages/Technical";
 import About from "./pages/About";
+import ELearning from "./pages/ELearning";
 import Documentation from "./pages/Documentation";
+import Solutions from "./pages/Solutions";
 import Contact from "./pages/Contact";
 import { HelmetProvider } from "react-helmet-async";
 
@@ -22,9 +25,12 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/features" element={<Features />} />
                 <Route path="/community" element={<Community />} />
+                <Route path="/technical" element={<Technical />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/docs" element={<Documentation />} />
+                <Route path="/learning" element={<ELearning />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/solutions" element={<Solutions />} />
               </Routes>
             </main>
             <Footer />

@@ -14,8 +14,9 @@ const Footer = () => {
       links: [
         { name: "Home", path: "/" },
         { name: "Features", path: "/features" },
-        { name: "Documentation", path: "/docs" },
-        { name: "Community", path: "/community" }
+        { name: "Resources", path: "/resources" },
+        { name: "Community of Practice", path: "/community" },
+        { name: "Solutions", path: "/solutions" }
       ]
     },
     // {

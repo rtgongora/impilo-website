@@ -1,7 +1,7 @@
-import  { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import home from '../assets/images/MOHCC-Logo.png'
+import home from '../assets/images/MOHCC-Logo.png';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -19,72 +19,72 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'Features', path: '/features' },
-    { name: 'Community', path: '/community' },
     { name: 'About', path: '/about' },
-    { name: 'Documentation', path: '/docs' },
+    { name: 'Solutions', path: '/solutions' },
+    { name: 'Community of Practice', path: '/community' },
+    { name: 'Technical Standards', path: '/technical' },
+    { name: 'E Learning', path: '/learning' },
+    { name: 'Resources', path: '/docs' },
     { name: 'Contact', path: '/contact' },
   ];
 
   return (
     <nav className={`fixed w-full z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white shadow-lg' : 'bg-transparent'
+      isScrolled 
+        ? 'bg-white/95 backdrop-blur-md shadow-lg' 
+        : 'bg-white/80 backdrop-blur-sm'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <Link to="/" className="flex items-center space-x-2">
-            <img src={home} alt="Impilo Logo" className="w-16" />
-            {/* <span className={`text-xl font-bold ${
-              isScrolled ? 'text-gray-900' : 'text-white'
-            }`}>
-              Impilo EHR
-            </span> */}
+        <div className="flex justify-between items-center h-20">
+          <Link to="/" className="flex items-center space-x-3">
+            <img src={home} alt="Impilo Logo" className="w-16 h-16 object-contain" />
           </Link>
           
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-1">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`${
-                  isScrolled ? 'text-gray-600 hover:text-green-600' : 'text-black hover:text-green-200'
-                } transition-colors ${
-                  location.pathname === link.path ? 'font-semibold' : ''
-                }`}
+                className={`px-4 py-2 rounded-md text-sm font-bold transition-all duration-200 relative group
+                  ${location.pathname === link.path 
+                    ? 'text-green-600 bg-green-50' 
+                    : 'text-gray-700 hover:text-green-600 hover:bg-green-50'
+                  }`}
               >
                 {link.name}
+                {location.pathname === link.path && (
+                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-green-600 rounded-full"></span>
+                )}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-green-600 rounded-full transition-all duration-300 group-hover:w-full"></span>
               </Link>
             ))}
-            {/* <a
-              href="https://github.com/your-repo"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${
-                isScrolled ? 'bg-green-600' : 'bg-white'
-              } text-${isScrolled ? 'white' : 'green-600'} px-6 py-2 rounded-full hover:opacity-90 transition-opacity`}
-            >
-              Get Started
-            </a> */}
           </div>
           
           <button 
             onClick={() => setIsMenuOpen(!isMenuOpen)} 
-            className={`md:hidden ${isScrolled ? 'text-gray-900' : 'text-white'}`}
+            className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
           >
-            {isMenuOpen ? <X /> : <Menu />}
+            {isMenuOpen 
+              ? <X className="w-6 h-6 text-gray-600" /> 
+              : <Menu className="w-6 h-6 text-gray-600" />
+            }
           </button>
         </div>
       </div>
 
       {/* Mobile menu */}
       {isMenuOpen && (
-        <div className="md:hidden bg-white">
-          <div className="px-2 pt-2 pb-3 space-y-1">
+        <div className="md:hidden bg-white border-t border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 py-3">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className="block px-3 py-2 rounded-md text-gray-700 hover:text-green-600 hover:bg-gray-50"
+                className={`block px-4 py-3 rounded-lg text-base font-bold transition-all duration-200
+                  ${location.pathname === link.path
+                    ? 'text-green-600 bg-green-50'
+                    : 'text-gray-700 hover:text-green-600 hover:bg-green-50'
+                  }`}
                 onClick={() => setIsMenuOpen(false)}
               >
                 {link.name}

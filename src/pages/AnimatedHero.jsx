@@ -5,6 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import one from '../assets/images/10.png';
 import two from '../assets/images/13.png';
 import three from '../assets/images/1.png';
+import four from '../assets/images/4.jpg';
+import five from '../assets/images/engage.jpg';
+
 import impilo from '../assets/logo/impilo.svg'
 
 const AnimatedHero = () => {
@@ -24,42 +27,49 @@ const AnimatedHero = () => {
       position: 'diagonal'
     },
     {
-      element: (
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" className="w-full h-full">
-          <defs>
-            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style={{ stopColor: '#22c55e', stopOpacity: 0.3 }} />
-              <stop offset="100%" style={{ stopColor: '#16a34a', stopOpacity: 0.6 }} />
-            </linearGradient>
-            <filter id="glow">
-              <feGaussianBlur stdDeviation="3" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-          
-          {/* Animated DNA Helix */}
-         <motion.g
-            initial={{ rotate: 0 }}
-            animate={{ rotate: 360 }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          >
-            <path d="M500 200C300 400 700 600 500 800" stroke="url(#grad1)" strokeWidth="20" fill="none" filter="url(#glow)" />
-            <path d="M500 200C700 400 300 600 500 800" stroke="url(#grad1)" strokeWidth="20" fill="none" filter="url(#glow)" />
-            
-             {/* Connection nodes  */}
-            {[...Array(5)].map((_, i) => (
-              <circle key={i} cx={500 + Math.sin(i * Math.PI / 2) * 100} cy={300 + i * 100} r="15" 
-                      fill="#4ade80" filter="url(#glow)" />
-            ))}
-          </motion.g> 
-
-        </svg>
-      ),
-      position: "right"
+      element: <img src={four} className="w-full h-full object-cover" alt="Health Tech" />,
+      position: 'diagonal'
     },
+    {
+      element: <img src={five} className="w-full h-full object-cover" alt="Health Tech" />,
+      position: 'diagonal'
+    },
+    //{
+      // element: (
+      //   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" className="w-full h-full">
+      //     <defs>
+      //       <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      //         <stop offset="0%" style={{ stopColor: '#22c55e', stopOpacity: 0.3 }} />
+      //         <stop offset="100%" style={{ stopColor: '#16a34a', stopOpacity: 0.6 }} />
+      //       </linearGradient>
+      //       <filter id="glow">
+      //         <feGaussianBlur stdDeviation="3" result="blur" />
+      //         <feMerge>
+      //           <feMergeNode in="blur" />
+      //           <feMergeNode in="SourceGraphic" />
+      //         </feMerge>
+      //       </filter>
+      //     </defs>
+         
+      //    <motion.g
+      //       initial={{ rotate: 0 }}
+      //       animate={{ rotate: 360 }}
+      //       transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+      //     >
+      //       <path d="M500 200C300 400 700 600 500 800" stroke="url(#grad1)" strokeWidth="20" fill="none" filter="url(#glow)" />
+      //       <path d="M500 200C700 400 300 600 500 800" stroke="url(#grad1)" strokeWidth="20" fill="none" filter="url(#glow)" />
+            
+      //        {/* Connection nodes  */}
+      //       {[...Array(5)].map((_, i) => (
+      //         <circle key={i} cx={500 + Math.sin(i * Math.PI / 2) * 100} cy={300 + i * 100} r="15" 
+      //                 fill="#4ade80" filter="url(#glow)" />
+      //       ))}
+      //     </motion.g> 
+
+      //   </svg>
+      // ),
+    //   position: "right"
+    // },
     {
       element: (
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" className="w-full h-full">

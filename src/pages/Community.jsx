@@ -120,7 +120,7 @@ const Community = () => {
 
   return (
     <PageLayout
-      title="Community"
+      title="Community of Practice"
       description="Join our growing community of healthcare innovators"
     >
       <Helmet>

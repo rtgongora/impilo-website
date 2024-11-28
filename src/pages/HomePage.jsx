@@ -341,14 +341,6 @@ const HomePage = () => {
 
       {/* Objectives */}
       <section className="py-12 md:py-24 bg-gradient-to-br from-yellow-400 to-green-600 relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src="/api/placeholder/1920/1080"
-            alt="Pattern background"
-            className="w-full h-full object-cover opacity-10"
-            loading="lazy"
-          />
-        </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 md:mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
