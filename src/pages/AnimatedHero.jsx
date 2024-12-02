@@ -142,18 +142,20 @@ const AnimatedHero = () => {
           exit="exit"
         >
           {backgrounds[currentImageIndex].element}
+          {/* Add a dark overlay */}
+          <div className="absolute inset-0 bg-black/40" />
         </motion.div>
       </AnimatePresence>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-32">
-        <div className="max-w-3xl">
+        <div className="max-w-3xl backdrop-blur-sm bg-black/20 p-6 md:p-8 rounded-xl">
           <motion.div
             initial={{ x: -50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <img src={impilo} alt="Impilo Logo" className="h-12 md:h-16 mb-6" />
-            <h1 className="text-4xl md:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight">
+            <img src={impilo} alt="Impilo Logo" className="h-12 md:h-16 mb-6 drop-shadow-lg" />
+            <h1 className="text-4xl md:text-7xl font-bold text-white mb-4 md:mb-6 leading-tight drop-shadow-[0_4px_4px_rgba(0,0,0,0.4)]">
               Empowering Health Systems with Digital Precision
             </h1>
           </motion.div>
@@ -163,7 +165,7 @@ const AnimatedHero = () => {
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            <p className="text-lg md:text-2xl text-green-50 mb-8 md:mb-12 leading-relaxed">
+            <p className="text-lg md:text-2xl text-white mb-8 md:mb-12 leading-relaxed drop-shadow-[0_2px_2px_rgba(0,0,0,0.4)]">
               Empowering Healthcare in Zimbabwe through Modern Technology and Innovation
             </p>
           </motion.div>
@@ -175,11 +177,11 @@ const AnimatedHero = () => {
             transition={{ duration: 0.8, delay: 0.6 }}
           >
             <Link
-              to="/about"
+              to="/solutions"
               className="bg-white text-green-800 px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg font-semibold 
-                       hover:bg-green-50 transition-all transform hover:scale-105 flex items-center justify-center group"
+                       hover:bg-green-50 transition-all transform hover:scale-105 flex items-center justify-center group shadow-lg"
             >
-              Get Started
+              Explore Solutions
               <motion.div
                 className="ml-2"
                 initial={{ x: 0 }}
@@ -192,7 +194,7 @@ const AnimatedHero = () => {
             <Link
               to="/community"
               className="border-2 border-white text-white px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg 
-                       font-semibold hover:bg-white/10 transition-all transform hover:scale-105 text-center"
+                       font-semibold hover:bg-white/20 transition-all transform hover:scale-105 text-center shadow-lg backdrop-blur-sm"
             >
               Join Community
             </Link>
@@ -214,7 +216,7 @@ const AnimatedHero = () => {
           },
         }}
       >
-        <ChevronDown className="h-6 w-6 md:h-8 md:w-8 text-white" />
+        <ChevronDown className="h-6 w-6 md:h-8 md:w-8 text-white drop-shadow-lg" />
       </motion.div>
     </section>
   );
