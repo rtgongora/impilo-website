@@ -12,10 +12,11 @@ import {
 } from "lucide-react";
 import PageLayout from "../components/PageLayout";
 import cop from "../assets/images/partners/community/cop.webp";
+import SignupForm from "../pages/CommunityOfPractiseSignUp"; // Import the new SignupForm component
+
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-
 
 const Community = () => {
   const communityFeatures = [
@@ -144,7 +145,6 @@ const Community = () => {
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://impilo.mohcc.gov.zw" />
-       
       </Helmet>
 
       <div className="py-12 md:py-20 bg-gradient-to-br from-white to-gray-50">
@@ -287,6 +287,14 @@ const Community = () => {
                 </li>
               </ul>
             </motion.div>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-16 md:mb-20"
+          >
+            <SignupForm />
           </motion.div>
 
           {/* Get Involved Section */}
