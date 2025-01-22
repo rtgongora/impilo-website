@@ -61,28 +61,31 @@ const SignupForm = () => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus({ type: '', message: '' });
-
     try {
-      // Using FormSubmit's API - Replace with your email
-      const response = await fetch('https://formsubmit.co/', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({
-          ...formData,
-          _subject: `New Impilo Community Application from ${formData.fullName}`,
-          _template: 'table',
-          _captcha: 'true',  // Enable spam protection
-          _autoresponse: 'Thank you for your application to the Impilo Community of Practice. We will review your submission and get back to you soon.'
-        })
-      });
+      // Google Forms endpoint and entry IDs
+      const formUrl = 'https://docs.google.com/forms/u/0/d/e/1FAIpQLScX1Amv_4i-2oGdUBGL_HmxSJQAbh7J5O5UXNqwu5u5eXuL-w/formResponse';
+    
+      const formPayload = new URLSearchParams();
+      formPayload.append('entry.777870439', formData.fullName); // Replace '123456' with actual entry ID for Full Name
+      formPayload.append('entry.382213740', formData.phone);    // Replace '789012' with actual entry ID for Email
+      formPayload.append('entry.2032839015', formData.organization); // Replace with actual entry ID
+      formPayload.append('entry.2039461721', formData.position);     // Replace with actual entry ID
+      formPayload.append('entry.1563464574', formData.membershipCategory); // Replace with actual entry ID
+      formPayload.append('entry.1266720147', formData.areasOfInterest);    // Replace with actual entry ID
+      formPayload.append('emailAddress', formData.email); // Email Address (Updated from provided data)
 
+      const response = await fetch(formUrl, {
+        method: 'POST',
+        body: formPayload,
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+      });
+  
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
-
+  
       // Show success and reset form
       setShowThankYou(true);
       setFormData({
@@ -94,21 +97,22 @@ const SignupForm = () => {
         membershipCategory: '',
         areasOfInterest: '',
       });
-      
+  
       setSubmitStatus({
         type: 'success',
-        message: 'Thank you for your application! Your submission has been received.'
+        message: 'Thank you for your application! Your submission has been received.',
       });
     } catch (error) {
       setSubmitStatus({
         type: 'error',
-        message: 'There was an error submitting your application. Please try again.'
+        message: 'There was an error submitting your application. Please try again.',
       });
-      console.error('Submission error:', error);
+      console.error('Error:', error);
     } finally {
       setIsSubmitting(false);
     }
   };
+  
 
   if (showThankYou) {
     return (

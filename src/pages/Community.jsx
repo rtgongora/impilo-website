@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import PageLayout from "../components/PageLayout";
 import cop from "../assets/images/partners/community/cop.webp";
-import SignupForm from "../pages/CommunityOfPractiseSignUp"; // Import the new SignupForm component
+// import SignupForm from "../pages/CommunityOfPractiseSignUp"; // Import the new SignupForm component
 
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
@@ -294,7 +294,26 @@ const Community = () => {
             transition={{ duration: 0.6 }}
             className="mb-16 md:mb-20"
           >
-            <SignupForm />
+            {/* <SignupForm /> */}
+            <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
+              <h2 className="text-2xl font-bold mb-4 text-gray-800">
+                Join the Community of Practice
+              </h2>
+              <p className="text-base md:text-lg mb-6 text-gray-700 leading-relaxed">
+                Fill out the form below to become part of our growing network of
+                healthcare innovators.
+              </p>
+              <iframe
+                src="https://docs.google.com/forms/d/e/1FAIpQLScX1Amv_4i-2oGdUBGL_HmxSJQAbh7J5O5UXNqwu5u5eXuL-w/viewform?embedded=true"
+                width="940"
+                height="1496"
+                frameBorder="0"
+                marginHeight="0"
+                marginWidth="0"
+              >
+                Loading…
+              </iframe>
+            </div>
           </motion.div>
 
           {/* Get Involved Section */}
