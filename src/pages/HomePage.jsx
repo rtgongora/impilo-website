@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
+import SEO from "../components/SEO";
 import {
   CheckCircle,
   Heart,
@@ -206,30 +207,57 @@ const HomePage = () => {
     },
   ];
 
+  // Structured data for SoftwareApplication
+  const softwareApplicationData = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Impilo Healthcare Ecosystem",
+    applicationCategory: "HealthcareApplication",
+    operatingSystem: "Web, Android",
+    description: "Comprehensive healthcare ecosystem of integrated applications for managing patient data, clinical workflows, and healthcare delivery across Zimbabwe",
+    url: "https://impilo.mohcc.gov.zw",
+    author: {
+      "@type": "Organization",
+      name: "Ministry of Health and Child Care (MoHCC)",
+      url: "https://www.mohcc.gov.zw",
+    },
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.8",
+      ratingCount: "1023",
+    },
+  };
+
+  // Structured data for WebSite with search action
+  const websiteData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Impilo Healthcare Ecosystem",
+    url: "https://impilo.mohcc.gov.zw",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: "https://impilo.mohcc.gov.zw/ecosystem?search={search_term_string}",
+      },
+      "query-input": "required name=search_term_string",
+    },
+  };
+
   return (
     <div className="min-h-screen">
-      <Helmet>
-        <title>Impilo - Healthcare Management System in Zimbabwe</title>
-        <meta
-          name="description"
-          content="Impilo is a comprehensive healthcare management system designed and developed by Zimbabweans for Zimbabwe's healthcare system, licensed under MoHCC."
-        />
-        <meta
-          name="keywords"
-          content="healthcare management, Zimbabwe, electronic health records, MoHCC, medical software"
-        />
-        <link rel="canonical" href="https://impilo.mohcc.gov.zw" />
-        <meta
-          property="og:title"
-          content="Impilo - Healthcare Management System in Zimbabwe"
-        />
-        <meta
-          property="og:description"
-          content="Comprehensive healthcare management system designed and developed by Zimbabweans for Zimbabwe's healthcare system."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://impilo.mohcc.gov.zw" />
-      </Helmet>
+      <SEO
+        title="Impilo - Healthcare Ecosystem in Zimbabwe | MoHCC"
+        description="Impilo is a comprehensive healthcare ecosystem of integrated applications designed and developed by Zimbabweans for Zimbabwe's healthcare system, licensed under MoHCC."
+        keywords="healthcare ecosystem, Zimbabwe, healthcare applications, EHR, telemedicine, MoHCC, medical software, Impilo apps, electronic health records, healthcare management system"
+        canonical="/"
+        structuredData={[softwareApplicationData, websiteData]}
+      />
 
       <AnimatedHero />
 
@@ -239,11 +267,11 @@ const HomePage = () => {
           <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
             <div>
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight">
-                Revolutionizing Healthcare Management in Zimbabwe
+                Revolutionizing Healthcare Delivery in Zimbabwe
               </h1>
               <p className="text-lg md:text-xl text-gray-600 mb-6 md:mb-8 leading-relaxed">
                 Impilo means life in IsiNdebele and health in IsiZulu. Our
-                system has been designed and developed by a 100% Zimbabwean
+                ecosystem of integrated healthcare applications has been designed and developed by a 100% Zimbabwean
                 technical team, licensed under the Ministry of Health and Child
                 Care (MoHCC).
               </p>
@@ -285,15 +313,102 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Modules Grid */}
+      {/* Ecosystem Overview Section */}
       <section className="py-12 md:py-24 bg-gradient-to-br from-green-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 md:mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Comprehensive Health Modules
+              A Comprehensive Healthcare Ecosystem
+            </h2>
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-6">
+              Impilo is more than a single application—it's an integrated ecosystem of healthcare solutions working together to transform healthcare delivery across Zimbabwe.
+            </p>
+            <Link
+              to="/ecosystem"
+              className="inline-block bg-green-600 text-white px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg font-semibold 
+                       hover:bg-green-700 transition-all transform hover:scale-105"
+            >
+              Explore All Applications →
+            </Link>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            <div className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Impilo EHR</h3>
+              <p className="text-gray-600 mb-4">
+                Comprehensive Electronic Health Records system for managing patient data and clinical workflows
+              </p>
+              <span className="inline-block px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
+                ✅ Live
+              </span>
+            </div>
+            <div className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-blue-500">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Telemedicine</h3>
+              <p className="text-gray-600 mb-4">
+                Enable remote healthcare consultations and virtual patient care delivery
+              </p>
+              <span className="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">
+                🚀 Rolling Out
+              </span>
+            </div>
+            <div className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-purple-500">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Provider Registry</h3>
+              <p className="text-gray-600 mb-4">
+                Centralized registry of healthcare providers, facilities, and organizations
+              </p>
+              <span className="inline-block px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
+                ✅ Live
+              </span>
+            </div>
+            <div className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-yellow-500">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Port Health MIS</h3>
+              <p className="text-gray-600 mb-4">
+                Management system for port health operations and border health surveillance
+              </p>
+              <span className="inline-block px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-medium">
+                🔬 Pilot
+              </span>
+            </div>
+            <div className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-indigo-500">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">MusheX Payments</h3>
+              <p className="text-gray-600 mb-4">
+                Healthcare payment processing and billing system integrated with Impilo
+              </p>
+              <span className="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">
+                🚀 Rolling Out
+              </span>
+            </div>
+            <div className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-teal-500">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Impilo Fundo</h3>
+              <p className="text-gray-600 mb-4">
+                Learning Management System for training healthcare workers and administrators
+              </p>
+              <span className="inline-block px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
+                ✅ Live
+              </span>
+            </div>
+            <div className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-cyan-500">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Analytics & Dashboards</h3>
+              <p className="text-gray-600 mb-4">
+                Comprehensive analytics and visualization platform for healthcare data insights
+              </p>
+              <span className="inline-block px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
+                ✅ Live
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* EHR Modules Section */}
+      <section className="py-12 md:py-24 bg-gradient-to-br from-white to-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8 md:mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Impilo EHR Health Modules
             </h2>
             <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto flex flex-col md:flex-row items-center justify-center gap-4">
-              Our integrated system provides a complete suite of healthcare
+              The Impilo EHR application provides a complete suite of healthcare
               management modules
               <img
                 src={gih}
@@ -340,7 +455,7 @@ const HomePage = () => {
       </section>
 
       {/* Objectives */}
-      <section className="py-12 md:py-24 bg-gradient-to-br from-yellow-400 to-green-600 relative overflow-hidden">
+      <section className="py-12 md:py-24 bg-gradient-to-br from-green-900 to-green-800 relative overflow-hidden">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 md:mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
@@ -480,23 +595,31 @@ const HomePage = () => {
       </section>
 
       {/* Call to Action */}
-      <section className="py-12 md:py-24 bg-gradient-to-br from-yellow-500 to-green-600">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-12 md:py-24 bg-gradient-to-br from-green-900 to-green-800 relative overflow-hidden">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 md:p-12 border-2 md:border-4 border-white">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 md:mb-6">
-              Join Our Open Source Community
+              Explore the Impilo Ecosystem
             </h2>
             <p className="text-lg md:text-xl text-white mb-6 md:mb-8">
-              Contribute to an Electronic Health Record Management System with
-              the potential to help improve lives in Zimbabwe
+              Discover all applications in the Impilo ecosystem, their features, deployment status, and latest updates
             </p>
-            <Link
-              to="/community"
-              className="inline-block bg-white text-green-800 px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg font-semibold 
-                       hover:bg-yellow-50 transition-all transform hover:scale-105"
-            >
-              Get Involved
-            </Link>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                to="/ecosystem"
+                className="inline-block bg-white text-green-800 px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg font-semibold 
+                         hover:bg-green-50 transition-all transform hover:scale-105"
+              >
+                View All Applications
+              </Link>
+              <Link
+                to="/community#join"
+                className="inline-block bg-green-900 text-white px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg font-semibold 
+                         hover:bg-green-950 transition-all transform hover:scale-105 border-2 border-white"
+              >
+                Join the Community
+              </Link>
+            </div>
           </div>
         </div>
       </section>

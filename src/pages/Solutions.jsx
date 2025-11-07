@@ -11,8 +11,8 @@ import {
 import PageLayout from "../components/PageLayout";
 import cop from "../assets/images/engageB.jpg";
 import { motion } from "framer-motion";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import SEO from "../components/SEO";
 
 const Solutions = () => {
   const ehrFeatures = [
@@ -97,28 +97,27 @@ const Solutions = () => {
       title="Solutions"
       description="Comprehensive healthcare management solutions"
     >
-      <Helmet>
-        <title>Impilo Solutions - Healthcare Management System</title>
-        <meta
-          name="description"
-          content="Discover Impilo's comprehensive healthcare solutions including EHR, telehealth, and secure data management."
-        />
-        <meta
-          name="keywords"
-          content="healthcare solutions, EHR, telehealth, data security, Zimbabwe healthcare, Impilo solutions"
-        />
-        <link rel="canonical" href="https://impilo.mohcc.gov.zw" />
-        <meta
-          property="og:title"
-          content="Impilo Healthcare Solutions"
-        />
-        <meta
-          property="og:description"
-          content="Comprehensive healthcare management solutions for improved patient care."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://impilo.mohcc.gov.zw" />
-      </Helmet>
+      <SEO
+        title="Impilo Solutions - Healthcare Management System | MoHCC"
+        description="Discover Impilo's comprehensive healthcare solutions including EHR, telehealth, secure data management, and analytics. Transform healthcare delivery in Zimbabwe."
+        keywords="healthcare solutions, EHR, telehealth, data security, Zimbabwe healthcare, Impilo solutions, healthcare management, patient management, healthcare analytics"
+        canonical="/solutions"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": "Impilo Healthcare Solutions",
+          "description": "Comprehensive healthcare management solutions including EHR, telehealth, and secure data management",
+          "category": "Healthcare Software",
+          "brand": {
+            "@type": "Brand",
+            "name": "Impilo"
+          },
+          "manufacturer": {
+            "@type": "Organization",
+            "name": "Ministry of Health and Child Care, Zimbabwe"
+          }
+        }}
+      />
 
       <div className="py-12 md:py-20 bg-gradient-to-br from-white to-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

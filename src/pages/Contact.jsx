@@ -1,9 +1,38 @@
 import PageLayout from "../components/PageLayout";
 import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
+import SEO from "../components/SEO";
 
 const Contact = () => {
   return (
     <PageLayout title="Contact Us" description="Get in touch with our team">
+      <SEO
+        title="Contact Impilo - Get in Touch | MoHCC"
+        description="Contact the Impilo team at Ministry of Health and Child Care, Zimbabwe. Get support, ask questions, or learn more about our healthcare solutions. Located in Harare, Zimbabwe."
+        keywords="contact Impilo, MoHCC contact, healthcare support, Zimbabwe healthcare contact, Impilo support, healthcare inquiries"
+        canonical="/contact"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "name": "Contact Impilo",
+          "description": "Contact information for Impilo Healthcare Ecosystem",
+          "mainEntity": {
+            "@type": "Organization",
+            "name": "Ministry of Health and Child Care, Zimbabwe",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Kaguvi Building, 4th Floor, Central Avenue",
+              "addressLocality": "Harare",
+              "addressCountry": "ZW"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+263-4-798555",
+              "contactType": "Customer Service",
+              "email": "pr@mohcc.gov.zw"
+            }
+          }
+        }}
+      />
       <div className="py-20 bg-gradient-to-br from-white to-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12">

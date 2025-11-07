@@ -1,6 +1,6 @@
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import PageLayout from "../components/PageLayout";
+import SEO from "../components/SEO";
 import { Server, Layout, FileText } from "lucide-react";
 import ent from "../assets/images/architecture/ent.webp";
 import onedoc from '../assets/documents/EstablishmentofaNationalDataDictionaryUsingOpenConceptLaOCL.docx';
@@ -101,23 +101,26 @@ const Technical = () => {
       title="Technical Standards"
       description="Technical specifications and implementation details for Impilo EHR"
     >
-      <Helmet>
-        <title>Impilo Technical - Implementation Details and Specifications</title>
-        <meta
-          name="description"
-          content="Technical specifications, architecture, and implementation details for the Impilo EHR system."
-        />
-        <meta
-          name="keywords"
-          content="Impilo technical, healthcare system architecture, EHR implementation, technical specifications"
-        />
-        <link rel="canonical" href="https://impilo.mohcc.gov.zw/technical" />
-        <meta
-          property="og:title"
-          content="Impilo EHR Technical Documentation"
-        />
-        <meta property="og:type" content="website" />
-      </Helmet>
+      <SEO
+        title="Impilo Technical - Implementation Details and Specifications | MoHCC"
+        description="Technical specifications, architecture, and implementation details for the Impilo EHR system. Learn about technology stack, system architecture, and technical documentation."
+        keywords="Impilo technical, healthcare system architecture, EHR implementation, technical specifications, healthcare technology stack, system architecture, healthcare IT"
+        canonical="/technical"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "TechArticle",
+          "headline": "Impilo EHR Technical Documentation",
+          "description": "Technical specifications and implementation details for the Impilo EHR system",
+          "author": {
+            "@type": "Organization",
+            "name": "Ministry of Health and Child Care, Zimbabwe"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Ministry of Health and Child Care, Zimbabwe"
+          }
+        }}
+      />
 
       <main className="py-12 md:py-20 bg-gradient-to-br from-white to-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

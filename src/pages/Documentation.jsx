@@ -1,6 +1,6 @@
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import PageLayout from "../components/PageLayout";
+import SEO from "../components/SEO";
 import { FileText } from "lucide-react";
 import onedoc from '../assets/documents/EstablishmentofaNationalDataDictionaryUsingOpenConceptLaOCL.docx';
 import twodoc from '../assets/documents/ImpiloTechnologyBlueprint.docx';
@@ -53,23 +53,19 @@ const Documentation = () => {
       title="Resources"
       description="Access key resources and documentation for Impilo EHR"
     >
-      <Helmet>
-        <title>Impilo Documentation - Technical Resources</title>
-        <meta
-          name="description"
-          content="Access essential documentation and technical resources for the Impilo EHR system."
-        />
-        <meta
-          name="keywords"
-          content="Impilo documentation, healthcare system docs, EHR implementation"
-        />
-        <link rel="canonical" href="https://impilo.mohcc.gov.zw/documentation" />
-        <meta
-          property="og:title"
-          content="Impilo EHR Documentation Resources"
-        />
-        <meta property="og:type" content="website" />
-      </Helmet>
+      <SEO
+        title="Impilo Documentation - Technical Resources | MoHCC"
+        description="Access essential documentation and technical resources for the Impilo EHR system. Download technology blueprints, technical standards, and implementation guides."
+        keywords="Impilo documentation, healthcare system docs, EHR implementation, technical documentation, healthcare resources, system documentation"
+        canonical="/docs"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "name": "Impilo Documentation",
+          "description": "Technical documentation and resources for the Impilo EHR system",
+          "url": "https://impilo.mohcc.gov.zw/docs"
+        }}
+      />
 
       <main className="py-12 md:py-20 bg-gradient-to-br from-white to-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

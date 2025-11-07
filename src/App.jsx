@@ -11,6 +11,7 @@ import ELearning from "./pages/ELearning";
 import Documentation from "./pages/Documentation";
 import Solutions from "./pages/Solutions";
 import Contact from "./pages/Contact";
+import Ecosystem from "./pages/Ecosystem";
 import { HelmetProvider } from "react-helmet-async";
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
                 <Route path="/learning" element={<ELearning />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/solutions" element={<Solutions />} />
+                <Route path="/ecosystem" element={<Ecosystem />} />
               </Routes>
             </main>
             <Footer />

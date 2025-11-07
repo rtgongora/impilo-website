@@ -1,6 +1,6 @@
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import PageLayout from "../components/PageLayout";
+import SEO from "../components/SEO";
 import {
   BookOpen,
   Shield,
@@ -47,18 +47,24 @@ const ELearning = () => {
       title="E-Learning"
       description="Comprehensive training resources for Impilo EHR"
     >
-      <Helmet>
-        <title>Impilo E-Learning - Healthcare Training Platform</title>
-        <meta
-          name="description"
-          content="Access comprehensive e-learning resources for Impilo EHR including system operations, data privacy, interoperability standards, and interactive training materials."
-        />
-        <meta
-          name="keywords"
-          content="healthcare training, EHR system training, medical data standards, healthcare e-learning, Impilo training"
-        />
-        <link rel="canonical" href="https://impilo.mohcc.gov.zw/elearning" />
-      </Helmet>
+      <SEO
+        title="Impilo E-Learning - Healthcare Training Platform | MoHCC"
+        description="Access comprehensive e-learning resources for Impilo EHR including system operations, data privacy, interoperability standards, and interactive training materials. Master the Impilo system with our training modules."
+        keywords="healthcare training, EHR system training, medical data standards, healthcare e-learning, Impilo training, healthcare education, medical software training"
+        canonical="/learning"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "Course",
+          "name": "Impilo EHR Training",
+          "description": "Comprehensive e-learning resources for Impilo EHR system operations, data privacy, and interoperability standards",
+          "provider": {
+            "@type": "Organization",
+            "name": "Ministry of Health and Child Care, Zimbabwe"
+          },
+          "educationalLevel": "Professional",
+          "courseCode": "IMPILO-101"
+        }}
+      />
 
       <main className="min-h-screen">
         <section className="py-12 md:py-20 bg-gradient-to-br from-white to-gray-50">

@@ -1,6 +1,6 @@
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import PageLayout from "../components/PageLayout";
+import SEO from "../components/SEO";
 import {
   Database,
   Share2,
@@ -48,20 +48,31 @@ const Features = () => {
       title="Our Features"
       description="Comprehensive healthcare modules designed for Zimbabwe's healthcare system"
     >
-      <Helmet>
-        <title>
-          Impilo Features - Comprehensive Healthcare Management System
-        </title>
-        <meta
-          name="description"
-          content="Explore Impilo's comprehensive features including seamless data management, interoperability, security compliance, and powerful analytics for healthcare providers in Zimbabwe."
-        />
-        <meta
-          name="keywords"
-          content="healthcare features, EHR system, medical records, healthcare analytics, patient data security, Zimbabwe healthcare"
-        />
-        <link rel="canonical" href="https://impilo.mohcc.gov.zw/features" />
-      </Helmet>
+      <SEO
+        title="Impilo Features - Comprehensive Healthcare Management System | MoHCC"
+        description="Explore Impilo's comprehensive features including seamless data management, interoperability, security compliance, and powerful analytics for healthcare providers in Zimbabwe."
+        keywords="healthcare features, EHR system, medical records, healthcare analytics, patient data security, Zimbabwe healthcare, healthcare management features, electronic health records"
+        canonical="/features"
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Impilo Healthcare Management System",
+          "description": "Comprehensive healthcare management system with advanced features for data management, interoperability, security, and analytics",
+          "applicationCategory": "HealthcareApplication",
+          "operatingSystem": "Web, Android, iOS",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "featureList": [
+            "Seamless Data Management",
+            "Interoperability & Integration",
+            "Security & Compliance",
+            "Analytics & Reporting"
+          ]
+        }}
+      />
 
       <main className="min-h-screen">
         {/* Introduction */}

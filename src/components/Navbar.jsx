@@ -21,6 +21,7 @@ const Navbar = () => {
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Solutions', path: '/solutions' },
+    { name: 'Ecosystem', path: '/ecosystem' },
     { name: 'Community of Practice', path: '/community' },
     { name: 'Technical Standards', path: '/technical' },
     { name: 'E Learning', path: '/learning' },
