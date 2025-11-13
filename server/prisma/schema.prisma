@@ -1,0 +1,107 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model CopSubmission {
+  id                Int      @id @default(autoincrement())
+  fullName          String   @db.VarChar(255)
+  email             String   @db.VarChar(255)
+  phone             String   @db.VarChar(50)
+  organization      String   @db.VarChar(255)
+  position          String   @db.VarChar(255)
+  membershipCategory String  @map("membershipCategory") @db.VarChar(50)
+  areasOfInterest   String   @db.Text
+  submittedAt       DateTime @default(now()) @map("submittedAt")
+  createdAt         DateTime @default(now()) @map("createdAt")
+
+  @@map("cop_submissions")
+  @@index([email])
+  @@index([submittedAt])
+}
+
+model AdminUser {
+  id          Int       @id @default(autoincrement())
+  email       String    @unique @db.VarChar(255)
+  passwordHash String   @map("passwordHash") @db.Text
+  createdAt   DateTime  @default(now()) @map("createdAt")
+  lastLogin   DateTime? @map("lastLogin")
+
+  @@map("admin_users")
+  @@index([email])
+}
+
+model WhitelistedEmail {
+  id      Int       @id @default(autoincrement())
+  email   String    @unique @db.VarChar(255)
+  addedAt DateTime  @default(now()) @map("addedAt")
+  addedBy String?   @map("addedBy") @db.VarChar(255)
+
+  @@map("whitelisted_emails")
+  @@index([email])
+}
+
+model News {
+  id          Int       @id @default(autoincrement())
+  title       String    @db.VarChar(255)
+  summary     String    @db.Text
+  content     String    @db.Text
+  category    String    @db.VarChar(50)
+  tags        String?   @db.Text // Comma-separated tags: Product/Area/Release
+  attachments String?   @db.Text // JSON array of attachments/links
+  imageUrl    String?   @map("imageUrl") @db.VarChar(500)
+  imageAlt    String?   @map("imageAlt") @db.VarChar(255)
+  status      String    @default("draft") @db.VarChar(20) // draft, review, published
+  published   Boolean   @default(false)
+  publishedAt DateTime? @map("publishedAt")
+  createdAt   DateTime  @default(now()) @map("createdAt")
+  updatedAt   DateTime  @updatedAt @map("updatedAt")
+  createdBy   String?   @map("createdBy") @db.VarChar(255)
+  updatedBy   String?   @map("updatedBy") @db.VarChar(255)
+
+  @@map("news")
+  @@index([category])
+  @@index([status])
+  @@index([published])
+  @@index([publishedAt])
+  @@index([createdAt])
+}
+
+model Publication {
+  id          Int       @id @default(autoincrement())
+  title       String    @db.VarChar(255)
+  type        String    @db.VarChar(50) // policy_doc, strategy_brief, technical_spec, white_paper, slide_deck, peer_reviewed
+  authors     String?   @db.Text // Comma-separated authors
+  date        DateTime? // Publication date
+  programme   String?   @db.VarChar(100)
+  keywords    String?   @db.Text // Comma-separated keywords
+  abstract    String?   @db.Text
+  doi         String?   @db.VarChar(255)
+  url         String?   @db.VarChar(500)
+  fileUrl     String?   @map("fileUrl") @db.VarChar(500) // Uploaded file URL
+  fileName    String?   @map("fileName") @db.VarChar(255)
+  visibility  String    @default("public") @db.VarChar(20) // public, mohcc_only
+  published   Boolean   @default(false)
+  publishedAt DateTime? @map("publishedAt")
+  createdAt   DateTime  @default(now()) @map("createdAt")
+  updatedAt   DateTime  @updatedAt @map("updatedAt")
+  createdBy   String?   @map("createdBy") @db.VarChar(255)
+  updatedBy   String?   @map("updatedBy") @db.VarChar(255)
+
+  @@map("publications")
+  @@index([type])
+  @@index([programme])
+  @@index([visibility])
+  @@index([published])
+  @@index([publishedAt])
+  @@index([date])
+  @@index([createdAt])
+}
+

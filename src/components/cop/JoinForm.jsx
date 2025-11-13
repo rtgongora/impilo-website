@@ -1,110 +1,146 @@
-import { useState } from "react";
-import { Building, Landmark, Users2, UserCircle, UserCheck, Loader2, CheckCircle } from "lucide-react";
+import { useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Building, Landmark, Users2, UserCircle, UserCheck, Loader2 } from "lucide-react";
+import { submissionSchema } from "../../lib/schemas/submissionSchema";
+import { useSubmitApplication } from "../../hooks/useSubmitApplication";
+import useSubmissionStore from "../../store/submissionStore";
 
-const JoinForm = ({ onComplete }) => {
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    organization: "",
-    role: "",
+const JoinForm = () => {
+  const { showThankYou, setShowThankYou } = useSubmissionStore();
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm({
+    resolver: zodResolver(submissionSchema),
+    defaultValues: {
+      fullName: "",
+      email: "",
+      phone: "",
+      organization: "",
+      position: "",
+      membershipCategory: "",
+      areasOfInterest: "",
+    },
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errors, setErrors] = useState({});
-  const [emailVerified, setEmailVerified] = useState(false);
+  const mutation = useSubmitApplication();
+  const selectedCategory = watch("membershipCategory");
 
-  const roles = [
-    { value: "developer", label: "Developer", icon: <UserCircle className="h-5 w-5" /> },
-    { value: "healthcare-provider", label: "Healthcare Provider", icon: <UserCheck className="h-5 w-5" /> },
-    { value: "administrator", label: "Administrator", icon: <Building className="h-5 w-5" /> },
-    { value: "researcher", label: "Researcher", icon: <Landmark className="h-5 w-5" /> },
-    { value: "other", label: "Other", icon: <Users2 className="h-5 w-5" /> },
+  const membershipCategories = [
+    { value: "academic", label: "Academic Institutions", icon: <Building className="h-5 w-5" /> },
+    { value: "government", label: "Government Ministries and Parastatals", icon: <Landmark className="h-5 w-5" /> },
+    { value: "implementing", label: "Implementing Partners", icon: <Users2 className="h-5 w-5" /> },
+    { value: "individual", label: "Individual Contributors", icon: <UserCircle className="h-5 w-5" /> },
+    { value: "enduser", label: "End Users", icon: <UserCheck className="h-5 w-5" /> },
   ];
 
-  const validateEmail = (email) => {
-    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return re.test(email);
-  };
-
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-    // Clear error when user starts typing
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: "" }));
+  const onSubmit = async (data) => {
+    try {
+      await mutation.mutateAsync(data);
+      
+      // Reset form on success
+      reset();
+      
+      // Show thank you screen after a brief delay
+      setTimeout(() => {
+        setShowThankYou(true);
+      }, 2000);
+    } catch (error) {
+      // Error is handled by React Query and displayed via mutation.error
+      console.error("Submission error:", error);
     }
   };
 
-  const handleEmailVerification = async () => {
-    if (!validateEmail(formData.email)) {
-      setErrors((prev) => ({ ...prev, email: "Please enter a valid email address" }));
-      return;
-    }
+  // Show thank you screen
+  if (showThankYou) {
+    return (
+      <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 text-center">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-green-600 mb-4">Application Submitted Successfully!</h2>
+          <p className="text-gray-600 mb-6">
+            Thank you for applying to join the Impilo Community of Practice.
+            We will review your application and get back to you soon.
+          </p>
+          <button
+            onClick={() => {
+              setShowThankYou(false);
+              reset();
+            }}
+            className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+          >
+            Submit Another Application
+          </button>
+        </div>
+      </div>
+    );
+  }
 
-    setIsSubmitting(true);
-    // Simulate email verification - in production, this would send a verification email
-    setTimeout(() => {
-      setEmailVerified(true);
-      setIsSubmitting(false);
-    }, 1500);
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    // Validation
-    const newErrors = {};
-    if (!formData.fullName.trim()) {
-      newErrors.fullName = "Full name is required";
-    }
-    if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!validateEmail(formData.email)) {
-      newErrors.email = "Please enter a valid email address";
-    }
-    if (!formData.phone.trim()) {
-      newErrors.phone = "Phone number is required";
-    }
-    if (!formData.organization.trim()) {
-      newErrors.organization = "Organization is required";
-    }
-    if (!formData.role) {
-      newErrors.role = "Please select a role";
-    }
-
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
-    }
-
-    if (!emailVerified) {
-      setErrors((prev) => ({ ...prev, email: "Please verify your email first" }));
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    // Simulate API call - in production, this would submit to backend
-    setTimeout(() => {
-      setIsSubmitting(false);
-      onComplete(formData);
-    }, 1000);
-  };
+  // Determine status message
+  const statusMessage = mutation.isSuccess
+    ? {
+        type: "success",
+        message: "Thank you for your application! Your submission has been received successfully. We will review your application and get back to you soon.",
+      }
+    : mutation.isError
+    ? {
+        type: "error",
+        message: mutation.error?.message || "There was an error submitting your application. Please check your connection and try again.",
+      }
+    : null;
 
   return (
     <div className="bg-white rounded-xl shadow-lg p-6 md:p-8">
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Step 1: Sign Up</h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">Join Impilo Community of Practice</h2>
         <p className="text-gray-600">
-          Create your account to join the Impilo Community of Practice
+          Complete the form below to join our community of healthcare innovators
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      {statusMessage && (
+        <div
+          className={`mb-6 p-4 rounded-lg border-2 ${
+            statusMessage.type === "success"
+              ? "bg-green-50 text-green-800 border-green-200"
+              : "bg-red-50 text-red-800 border-red-200"
+          }`}
+        >
+          <div className="flex items-start">
+            {statusMessage.type === "success" ? (
+              <svg
+                className="h-5 w-5 text-green-600 mr-2 mt-0.5 flex-shrink-0"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            ) : (
+              <svg
+                className="h-5 w-5 text-red-600 mr-2 mt-0.5 flex-shrink-0"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            )}
+            <p className="font-medium">{statusMessage.message}</p>
+          </div>
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         {/* Full Name */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -112,64 +148,32 @@ const JoinForm = ({ onComplete }) => {
           </label>
           <input
             type="text"
-            name="fullName"
-            value={formData.fullName}
-            onChange={handleInputChange}
+            {...register("fullName")}
             className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 ${
               errors.fullName ? "border-red-500" : "border-gray-300"
             }`}
             placeholder="Enter your full name"
           />
           {errors.fullName && (
-            <p className="mt-1 text-sm text-red-600">{errors.fullName}</p>
+            <p className="mt-1 text-sm text-red-600">{errors.fullName.message}</p>
           )}
         </div>
 
-        {/* Email with Verification */}
+        {/* Email */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Email Address <span className="text-red-500">*</span>
           </label>
-          <div className="flex gap-2">
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleInputChange}
-              disabled={emailVerified}
-              className={`flex-1 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 ${
-                errors.email ? "border-red-500" : "border-gray-300"
-              } ${emailVerified ? "bg-green-50" : ""}`}
-              placeholder="Enter your email"
-            />
-            {!emailVerified && (
-              <button
-                type="button"
-                onClick={handleEmailVerification}
-                disabled={isSubmitting || !formData.email}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-              >
-                {isSubmitting ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
-                ) : (
-                  "Verify"
-                )}
-              </button>
-            )}
-            {emailVerified && (
-              <div className="flex items-center px-4 py-2 bg-green-100 text-green-800 rounded-lg">
-                <CheckCircle className="h-5 w-5 mr-2" />
-                Verified
-              </div>
-            )}
-          </div>
+          <input
+            type="email"
+            {...register("email")}
+            className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 ${
+              errors.email ? "border-red-500" : "border-gray-300"
+            }`}
+            placeholder="Enter your email"
+          />
           {errors.email && (
-            <p className="mt-1 text-sm text-red-600">{errors.email}</p>
-          )}
-          {!emailVerified && formData.email && (
-            <p className="mt-1 text-sm text-gray-500">
-              Please verify your email address to continue
-            </p>
+            <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
           )}
         </div>
 
@@ -180,81 +184,117 @@ const JoinForm = ({ onComplete }) => {
           </label>
           <input
             type="tel"
-            name="phone"
-            value={formData.phone}
-            onChange={handleInputChange}
+            {...register("phone")}
             className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 ${
               errors.phone ? "border-red-500" : "border-gray-300"
             }`}
             placeholder="Enter your phone number"
           />
           {errors.phone && (
-            <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
+            <p className="mt-1 text-sm text-red-600">{errors.phone.message}</p>
           )}
         </div>
 
-        {/* Organization */}
+        {/* Organization/Institution */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Organization <span className="text-red-500">*</span>
+            Organization/Institution <span className="text-red-500">*</span>
           </label>
           <input
             type="text"
-            name="organization"
-            value={formData.organization}
-            onChange={handleInputChange}
+            {...register("organization")}
             className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 ${
               errors.organization ? "border-red-500" : "border-gray-300"
             }`}
-            placeholder="Enter your organization name"
+            placeholder="Enter your organization or institution name"
           />
           {errors.organization && (
-            <p className="mt-1 text-sm text-red-600">{errors.organization}</p>
+            <p className="mt-1 text-sm text-red-600">{errors.organization.message}</p>
           )}
         </div>
 
-        {/* Role */}
+        {/* Position/Title */}
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Role <span className="text-red-500">*</span>
+            Position/Title <span className="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            {...register("position")}
+            className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 ${
+              errors.position ? "border-red-500" : "border-gray-300"
+            }`}
+            placeholder="Enter your position or title"
+          />
+          {errors.position && (
+            <p className="mt-1 text-sm text-red-600">{errors.position.message}</p>
+          )}
+        </div>
+
+        {/* Membership Category */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            Membership Category <span className="text-red-500">*</span>
           </label>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {roles.map((roleOption) => (
-              <label
-                key={roleOption.value}
-                className={`flex items-center p-3 border rounded-lg cursor-pointer transition-all ${
-                  formData.role === roleOption.value
-                    ? "border-green-500 bg-green-50"
-                    : "border-gray-200 hover:border-green-200"
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="role"
-                  value={roleOption.value}
-                  checked={formData.role === roleOption.value}
-                  onChange={handleInputChange}
-                  className="hidden"
-                />
-                <div className="flex items-center space-x-3">
-                  <div
-                    className={`p-2 rounded-full ${
-                      formData.role === roleOption.value
-                        ? "bg-green-500 text-white"
-                        : "bg-gray-100 text-gray-500"
-                    }`}
-                  >
-                    {roleOption.icon}
+            {membershipCategories.map((category) => {
+              const isSelected = selectedCategory === category.value;
+              return (
+                <label
+                  key={category.value}
+                  className={`flex items-center p-3 border rounded-lg cursor-pointer transition-all ${
+                    errors.membershipCategory
+                      ? "border-red-500"
+                      : isSelected
+                      ? "border-green-500 bg-green-50"
+                      : "border-gray-200 hover:border-green-200"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    value={category.value}
+                    {...register("membershipCategory")}
+                    className="hidden"
+                  />
+                  <div className="flex items-center space-x-3 w-full">
+                    <div
+                      className={`p-2 rounded-full ${
+                        isSelected
+                          ? "bg-green-500 text-white"
+                          : "bg-gray-100 text-gray-500"
+                      }`}
+                    >
+                      {category.icon}
+                    </div>
+                    <span className="font-medium text-gray-900">{category.label}</span>
                   </div>
-                  <span className="font-medium text-gray-900">
-                    {roleOption.label}
-                  </span>
-                </div>
-              </label>
-            ))}
+                </label>
+              );
+            })}
           </div>
-          {errors.role && (
-            <p className="mt-1 text-sm text-red-600">{errors.role}</p>
+          {errors.membershipCategory && (
+            <p className="mt-1 text-sm text-red-600">{errors.membershipCategory.message}</p>
+          )}
+        </div>
+
+        {/* Areas of Interest */}
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            Areas of Interest <span className="text-red-500">*</span>
+          </label>
+          <textarea
+            {...register("areasOfInterest")}
+            rows={4}
+            className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 resize-none ${
+              errors.areasOfInterest ? "border-red-500" : "border-gray-300"
+            }`}
+            placeholder="Specify your areas of interest (e.g., system development, training, implementation support)"
+          />
+          <p className="mt-1 text-sm text-gray-500">
+            Specify your areas of interest (e.g., system development, training, implementation support)
+          </p>
+          {errors.areasOfInterest && (
+            <p className="mt-1 text-sm text-red-600">{errors.areasOfInterest.message}</p>
           )}
         </div>
 
@@ -262,20 +302,20 @@ const JoinForm = ({ onComplete }) => {
         <div className="flex justify-end pt-4">
           <button
             type="submit"
-            disabled={isSubmitting || !emailVerified}
-            className={`px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors font-medium ${
-              isSubmitting || !emailVerified
-                ? "opacity-50 cursor-not-allowed"
+            disabled={isSubmitting || mutation.isPending}
+            className={`px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-all font-medium flex items-center justify-center min-w-[160px] ${
+              isSubmitting || mutation.isPending
+                ? "opacity-75 cursor-not-allowed"
                 : ""
             }`}
           >
-            {isSubmitting ? (
+            {isSubmitting || mutation.isPending ? (
               <>
-                <Loader2 className="h-5 w-5 animate-spin inline mr-2" />
-                Submitting...
+                <Loader2 className="h-5 w-5 animate-spin mr-2" />
+                <span>Submitting...</span>
               </>
             ) : (
-              "Continue to Rules"
+              "Submit Application"
             )}
           </button>
         </div>
@@ -285,4 +325,3 @@ const JoinForm = ({ onComplete }) => {
 };
 
 export default JoinForm;
-

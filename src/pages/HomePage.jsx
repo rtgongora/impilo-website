@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import SEO from "../components/SEO";
 import {
   CheckCircle,
@@ -14,6 +14,7 @@ import {
   Thermometer,
   Clipboard,
   PillIcon,
+  X,
 } from "lucide-react";
 import AnimatedHero from "./AnimatedHero";
 import javascript from "../assets/images/JavaScript.png";
@@ -47,10 +48,29 @@ import zimtech from "../assets/images/partners/zimttech.webp";
 import one from "../assets/images/1.png";
 
 const HomePage = () => {
+  const [isEhrModalOpen, setEhrModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isEhrModalOpen) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setEhrModalOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isEhrModalOpen]);
+
   const partners = [
     { name: "BMGF", image: bmgf },
     { name: "PEPFAR", image: pepfar },
     { name: "CHAI", image: chai },
+    { name: "ZIM-TTECH", image: zimtech },
     { name: "Cordaid", image: cordaid },
     { name: "EGPAF", image: egpaf },
     { name: "Global Fund", image: global },
@@ -63,7 +83,6 @@ const HomePage = () => {
     { name: "World Bank", image: worldBank },
     { name: "ZACH", image: zach },
     { name: "ZHI", image: zhi },
-    { name: "ZIMTECH", image: zimtech },
   ];
 
   const techStack = [
@@ -333,7 +352,20 @@ const HomePage = () => {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            <div className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500">
+            <div
+              className="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500 cursor-pointer transition-transform transform hover:scale-[1.02] focus-within:scale-[1.02] focus:outline-none"
+              role="button"
+              tabIndex={0}
+              onClick={() => setEhrModalOpen(true)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setEhrModalOpen(true);
+                }
+              }}
+              aria-haspopup="dialog"
+              aria-expanded={isEhrModalOpen}
+            >
               <h3 className="text-xl font-bold text-gray-900 mb-3">Impilo EHR</h3>
               <p className="text-gray-600 mb-4">
                 Comprehensive Electronic Health Records system for managing patient data and clinical workflows
@@ -400,59 +432,83 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* EHR Modules Section */}
-      <section className="py-12 md:py-24 bg-gradient-to-br from-white to-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8 md:mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Impilo EHR Health Modules
-            </h2>
-            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto flex flex-col md:flex-row items-center justify-center gap-4">
-              The Impilo EHR application provides a complete suite of healthcare
-              management modules
-              <img
-                src={gih}
-                alt="Healthcare modules illustration"
-                className="rounded-2xl w-24 md:w-32"
-                loading="lazy"
-              />
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3 md:gap-8">
-            {healthModules.map((category, idx) => (
-              <div
-                key={idx}
-                className={`bg-white rounded-xl shadow-lg p-6 md:p-8 hover:shadow-xl transition-all 
-                ${
-                  idx === 0
-                    ? "border-l-4 border-green-500"
-                    : idx === 1
-                    ? "border-l-4 border-yellow-500"
-                    : "border-l-4 border-red-500"
-                }`}
-              >
-                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4 md:mb-6">
-                  {category.category}
-                </h3>
-                <div className="space-y-3 md:space-y-4">
-                  {category.items.map((item, itemIdx) => (
-                    <div
-                      key={itemIdx}
-                      className="flex items-center gap-3 text-gray-700"
-                    >
-                      <div className="h-8 w-8 rounded-full bg-green-50 flex items-center justify-center text-green-600">
-                        {item.icon}
-                      </div>
-                      <span className="text-sm md:text-base">{item.name}</span>
-                    </div>
-                  ))}
-                </div>
+      {isEhrModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center px-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ehr-modal-title"
+        >
+          <div
+            className="absolute inset-0 bg-black/50"
+            onClick={() => setEhrModalOpen(false)}
+          />
+          <div className="relative z-10 w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <div className="flex flex-col md:flex-row gap-6 md:gap-8 p-6 md:p-8 border-b border-gray-100">
+              <div className="flex-1">
+                <h2
+                  id="ehr-modal-title"
+                  className="text-2xl md:text-3xl font-bold text-gray-900 mb-3"
+                >
+                  Impilo EHR Health Modules
+                </h2>
+                <p className="text-base md:text-lg text-gray-600">
+                  The Impilo EHR application provides a complete suite of healthcare management modules designed to power facilities across Zimbabwe.
+                </p>
               </div>
-            ))}
+              <div className="flex-shrink-0">
+                <img
+                  src={gih}
+                  alt="Healthcare modules illustration"
+                  className="rounded-2xl w-24 md:w-32"
+                  loading="lazy"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => setEhrModalOpen(false)}
+                className="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                aria-label="Close Impilo EHR modules dialog"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="p-6 md:p-8 bg-gradient-to-br from-white to-gray-50 max-h-[70vh] overflow-y-auto">
+              <div className="grid gap-6 md:grid-cols-3 md:gap-8">
+                {healthModules.map((category, idx) => (
+                  <div
+                    key={idx}
+                    className={`bg-white rounded-xl shadow-lg p-6 md:p-8 border-l-4 transition-all ${
+                      idx === 0
+                        ? "border-green-500"
+                        : idx === 1
+                        ? "border-yellow-500"
+                        : "border-red-500"
+                    }`}
+                  >
+                    <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4 md:mb-6">
+                      {category.category}
+                    </h3>
+                    <div className="space-y-3 md:space-y-4">
+                      {category.items.map((item, itemIdx) => (
+                        <div
+                          key={itemIdx}
+                          className="flex items-center gap-3 text-gray-700"
+                        >
+                          <div className="h-8 w-8 rounded-full bg-green-50 flex items-center justify-center text-green-600">
+                            {item.icon}
+                          </div>
+                          <span className="text-sm md:text-base">{item.name}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      )}
 
       {/* Objectives */}
       <section className="py-12 md:py-24 bg-gradient-to-br from-green-900 to-green-800 relative overflow-hidden">

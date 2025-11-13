@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Building, Landmark, Users2, UserCircle, UserCheck, Loader2 } from 'lucide-react';
+import api from '../services/api';
 
 const SignupForm = () => {
   const [formData, setFormData] = useState({
@@ -62,29 +63,8 @@ const SignupForm = () => {
     setIsSubmitting(true);
     setSubmitStatus({ type: '', message: '' });
     try {
-      // Google Forms endpoint and entry IDs
-      const formUrl = 'https://docs.google.com/forms/u/0/d/e/1FAIpQLScX1Amv_4i-2oGdUBGL_HmxSJQAbh7J5O5UXNqwu5u5eXuL-w/formResponse';
-    
-      const formPayload = new URLSearchParams();
-      formPayload.append('entry.777870439', formData.fullName); // Replace '123456' with actual entry ID for Full Name
-      formPayload.append('entry.382213740', formData.phone);    // Replace '789012' with actual entry ID for Email
-      formPayload.append('entry.2032839015', formData.organization); // Replace with actual entry ID
-      formPayload.append('entry.2039461721', formData.position);     // Replace with actual entry ID
-      formPayload.append('entry.1563464574', formData.membershipCategory); // Replace with actual entry ID
-      formPayload.append('entry.1266720147', formData.areasOfInterest);    // Replace with actual entry ID
-      formPayload.append('emailAddress', formData.email); // Email Address (Updated from provided data)
-
-      const response = await fetch(formUrl, {
-        method: 'POST',
-        body: formPayload,
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-      });
-  
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
+      // Submit to backend API
+      await api.submitApplication(formData);
   
       // Show success and reset form
       setShowThankYou(true);
@@ -105,7 +85,7 @@ const SignupForm = () => {
     } catch (error) {
       setSubmitStatus({
         type: 'error',
-        message: 'There was an error submitting your application. Please try again.',
+        message: error.message || 'There was an error submitting your application. Please try again.',
       });
       console.error('Error:', error);
     } finally {

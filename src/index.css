@@ -11,3 +11,92 @@
   0% { opacity: 0; }
   100% { opacity: 1; }
 }
+
+/* Medium-style Editor Styles - Scoped to admin editor only */
+.admin-news-editor .ql-container {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: 21px;
+  line-height: 1.58;
+  color: rgba(0, 0, 0, 0.84);
+  border: none;
+}
+
+.admin-news-editor .ql-editor {
+  min-height: 400px;
+  padding: 0;
+}
+
+.admin-news-editor .ql-editor.ql-blank::before {
+  font-style: normal;
+  color: rgba(0, 0, 0, 0.3);
+  font-size: 21px;
+}
+
+.admin-news-editor .ql-toolbar {
+  border: none;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 12px 0;
+  background: white;
+}
+
+.admin-news-editor .ql-editor p {
+  margin-bottom: 1.5em;
+}
+
+.admin-news-editor .ql-editor h1,
+.admin-news-editor .ql-editor h2,
+.admin-news-editor .ql-editor h3 {
+  font-weight: 700;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.admin-news-editor .ql-editor h1 {
+  font-size: 2em;
+}
+
+.admin-news-editor .ql-editor h2 {
+  font-size: 1.5em;
+}
+
+.admin-news-editor .ql-editor h3 {
+  font-size: 1.25em;
+}
+
+.admin-news-editor .ql-editor blockquote {
+  border-left: 3px solid #e5e7eb;
+  padding-left: 1em;
+  margin: 1.5em 0;
+  font-style: italic;
+  color: rgba(0, 0, 0, 0.68);
+}
+
+.admin-news-editor .ql-editor code,
+.admin-news-editor .ql-editor pre {
+  background-color: #f3f4f6;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+.admin-news-editor .ql-editor pre {
+  padding: 1em;
+  margin: 1.5em 0;
+  overflow-x: auto;
+}
+
+.admin-news-editor .ql-editor a {
+  color: #059669;
+  text-decoration: underline;
+}
+
+.admin-news-editor .ql-editor ul,
+.admin-news-editor .ql-editor ol {
+  margin: 1.5em 0;
+  padding-left: 2em;
+}
+
+.admin-news-editor .ql-editor li {
+  margin-bottom: 0.5em;
+}

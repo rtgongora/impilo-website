@@ -16,31 +16,10 @@ import cop from "../assets/images/partners/community/cop.webp";
 
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
-import CoPJoinPathway from "../components/cop/CoPJoinPathway";
+import JoinForm from "../components/cop/JoinForm";
 import SEO from "../components/SEO";
 
 const Community = () => {
-  const [activeTab, setActiveTab] = useState("join");
-
-  useEffect(() => {
-    // Handle hash navigation
-    const hash = window.location.hash.slice(1);
-    if (hash && ["join", "rules", "onboarding", "contribute", "directory"].includes(hash)) {
-      setActiveTab(hash);
-      setTimeout(() => {
-        document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 100);
-    }
-  }, []);
-
-  const handleTabClick = (tabId) => {
-    setActiveTab(tabId);
-    window.history.pushState(null, "", `#${tabId}`);
-    setTimeout(() => {
-      document.getElementById(tabId)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 100);
-  };
 
   const communityFeatures = [
     {
@@ -306,104 +285,15 @@ const Community = () => {
               </ul>
             </motion.div>
           </motion.div>
-          {/* CoP Join Pathway Section */}
+          {/* CoP Join Form Section */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="mb-16 md:mb-20"
           >
-            {/* Tab Navigation */}
-            <div className="bg-white rounded-xl shadow-md p-4 mb-6 sticky top-20 z-10">
-              <div className="flex flex-wrap gap-2 justify-center">
-                <button
-                  onClick={() => handleTabClick("join")}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                    activeTab === "join"
-                      ? "bg-green-600 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  }`}
-                >
-                  Join
-                </button>
-                <button
-                  onClick={() => handleTabClick("rules")}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                    activeTab === "rules"
-                      ? "bg-green-600 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  }`}
-                >
-                  Rules
-                </button>
-                <button
-                  onClick={() => handleTabClick("onboarding")}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                    activeTab === "onboarding"
-                      ? "bg-green-600 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  }`}
-                >
-                  Onboarding
-                </button>
-                <button
-                  onClick={() => handleTabClick("contribute")}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                    activeTab === "contribute"
-                      ? "bg-green-600 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  }`}
-                >
-                  Contribute
-                </button>
-                <button
-                  onClick={() => handleTabClick("directory")}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                    activeTab === "directory"
-                      ? "bg-green-600 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  }`}
-                >
-                  Directory
-                </button>
-              </div>
-            </div>
-
-            {/* Join Pathway Content */}
             <div id="join" className="scroll-mt-24">
-              <CoPJoinPathway />
-            </div>
-
-            {/* Contribute Section (Placeholder for future implementation) */}
-            <div id="contribute" className="scroll-mt-24 mt-16">
-              <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 border-l-4 border-green-500">
-                <h2 className="text-2xl font-bold mb-4 text-gray-800">
-                  Where to Contribute
-                </h2>
-                <p className="text-base md:text-lg mb-6 text-gray-700 leading-relaxed">
-                  The contribution hub will be available here. This section will guide you
-                  to different contribution areas based on your role and interests.
-                </p>
-                <p className="text-sm text-gray-600 italic">
-                  This section will be implemented in the next phase.
-                </p>
-              </div>
-            </div>
-
-            {/* Member Directory Section (Placeholder for future implementation) */}
-            <div id="directory" className="scroll-mt-24 mt-16">
-              <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 border-l-4 border-green-500">
-                <h2 className="text-2xl font-bold mb-4 text-gray-800">
-                  Member Directory
-                </h2>
-                <p className="text-base md:text-lg mb-6 text-gray-700 leading-relaxed">
-                  The opt-in member directory will be available here, showing community
-                  members and their contributions.
-                </p>
-                <p className="text-sm text-gray-600 italic">
-                  This section will be implemented in the next phase.
-                </p>
-              </div>
+              <JoinForm />
             </div>
           </motion.div>
 
@@ -412,7 +302,7 @@ const Community = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="bg-gradient-to-br from-yellow-500 to-green-600 rounded-xl md:rounded-2xl p-8 md:p-12 text-white text-center border-2 md:border-4 border-white shadow-xl"
+            className="bg-gradient-to-br from-green-900 to-green-800 rounded-xl md:rounded-2xl p-8 md:p-12 text-white text-center border-2 md:border-4 border-white shadow-xl"
           >
             <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6">
               Get Involved Today
