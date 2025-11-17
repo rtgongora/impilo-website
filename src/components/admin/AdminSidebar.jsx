@@ -4,7 +4,6 @@ import {
   FileText, 
   Users, 
   X,
-  Sparkles,
   Shield,
   BookOpen,
   ChevronRight
@@ -109,7 +108,7 @@ const AdminSidebar = ({ isOpen, onClose }) => {
                   }}
                   className={`group relative flex items-center gap-2 sm:gap-3 md:gap-4 px-3 sm:px-4 py-2.5 sm:py-3 md:py-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-semibold transition-all duration-300 ease-out
                     ${active
-                      ? 'bg-gradient-to-r from-green-900 via-green-800 to-green-900 text-white shadow-xl shadow-green-900/30 scale-[1.02]'
+                      ? 'bg-gradient-to-r from-green-900 via-green-800 to-green-900 text-white shadow-xl shadow-green-900/30 scale-[1.02] ring-2 ring-yellow-300 ring-offset-2 ring-offset-white'
                       : 'text-gray-700 hover:bg-gradient-to-r hover:from-green-50 hover:via-green-50/80 hover:to-transparent hover:text-green-900 hover:shadow-md hover:scale-[1.01]'
                     }`}
                   style={{
