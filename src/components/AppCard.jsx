@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Calendar, Users, FileText, HelpCircle, GitBranch } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ExternalLink, Calendar, Users, FileText, HelpCircle, GitBranch, ArrowRightCircle } from "lucide-react";
 import { statusConfig } from "../data/apps";
 
 const AppCard = ({ app, onFilter }) => {
@@ -113,6 +114,14 @@ const AppCard = ({ app, onFilter }) => {
             </a>
           )}
         </div>
+
+        <Link
+          to={`/ecosystem/${app.slug || app.id}`}
+          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-green-700 to-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-green-900/20 transition-all hover:from-green-800 hover:to-emerald-700 hover:shadow-xl"
+        >
+          View full app profile
+          <ArrowRightCircle className="h-4 w-4" />
+        </Link>
 
         {/* What's New / Updates Mini-Feed */}
         {app.updates && app.updates.length > 0 && (

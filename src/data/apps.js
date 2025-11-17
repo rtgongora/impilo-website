@@ -4,7 +4,9 @@
 export const ecosystemApps = [
   {
     id: "impilo-ehr",
+    slug: "impilo-ehr",
     title: "Impilo EHR",
+    summary: "National electronic health record powering facilities of every level with longitudinal patient data, decision support, and interoperability hooks.",
     purpose: "Comprehensive Electronic Health Records system for managing patient data, clinical workflows, and healthcare delivery across Zimbabwe.",
     keyFeatures: [
       "Patient registration and management",
@@ -15,6 +17,27 @@ export const ecosystemApps = [
       "Multi-module support (HIV, TB, Maternal Health, etc.)"
     ],
     targetUsers: ["Healthcare providers", "Clinical staff", "Health facility administrators"],
+    owner: "MoHCC - Health Informatics Unit",
+    contactEmail: "impilo@mohcc.gov.zw",
+    modules: [
+      "Outpatient & Inpatient",
+      "Maternal & Child Health",
+      "Pharmacy & Inventory",
+      "Laboratory Orders",
+      "Chronic Care (HIV/TB/NCD)"
+    ],
+    integrationHighlights: [
+      "FHIR-based interoperability layer",
+      "Bidirectional sync with DHIS2",
+      "Single sign-on with national ID",
+      "HL7 v2 lab interfaces"
+    ],
+    deploymentRegions: ["Nationwide facilities", "Referral hospitals", "Provincial clinics"],
+    metrics: {
+      facilities: 1024,
+      dailyUsers: 8500,
+      records: "12M+"
+    },
     deploymentStatus: "live", // pilot, rolling-out, live
     lastUpdated: "2025-01-15",
     links: {
@@ -45,7 +68,9 @@ export const ecosystemApps = [
   },
   {
     id: "telemedicine",
+    slug: "telemedicine",
     title: "Telemedicine",
+    summary: "Virtual care stack for remote consultations, patient monitoring, and specialist outreach into rural districts.",
     purpose: "Enable remote healthcare consultations and virtual patient care delivery across Zimbabwe.",
     keyFeatures: [
       "Virtual consultations",
@@ -56,6 +81,26 @@ export const ecosystemApps = [
       "Appointment scheduling"
     ],
     targetUsers: ["Healthcare providers", "Patients", "Telehealth coordinators"],
+    owner: "MoHCC Digital Health",
+    contactEmail: "telemed@mohcc.gov.zw",
+    modules: [
+      "Video & audio consultations",
+      "Remote vitals monitoring",
+      "Care coordination workspace",
+      "Prescription routing"
+    ],
+    integrationHighlights: [
+      "Embedded within Impilo EHR workflows",
+      "SMS reminders via national messaging gateway",
+      "Diagnostic device integrations",
+      "Secure media storage in Impilo cloud"
+    ],
+    deploymentRegions: ["Matabeleland North pilots", "Masvingo telehealth hubs"],
+    metrics: {
+      facilities: 37,
+      dailyUsers: 420,
+      records: "18K+ consults"
+    },
     deploymentStatus: "rolling-out",
     lastUpdated: "2025-01-10",
     links: {
@@ -80,7 +125,9 @@ export const ecosystemApps = [
   },
   {
     id: "varapi-provider-registry",
+    slug: "varapi-provider-registry",
     title: "Varapi / Provider Registry",
+    summary: "Authoritative directory of facilities and health workers used across Impilo services for identity, licensing, and routing.",
     purpose: "Centralized registry of healthcare providers, facilities, and organizations for improved coordination and data exchange.",
     keyFeatures: [
       "Provider registration and verification",
@@ -90,6 +137,26 @@ export const ecosystemApps = [
       "Integration with health information exchange"
     ],
     targetUsers: ["Health administrators", "Regulatory bodies", "System integrators"],
+    owner: "MoHCC Human Resources for Health",
+    contactEmail: "registry@mohcc.gov.zw",
+    modules: [
+      "Facility master data",
+      "Provider credentialing",
+      "License management",
+      "Integration APIs"
+    ],
+    integrationHighlights: [
+      "OpenHIE Provider Registry profile",
+      "Feeds Impilo EHR user provisioning",
+      "Publishes to DHIS2 organisation units",
+      "Bulk import/export via CSV + API"
+    ],
+    deploymentRegions: ["Nationwide"],
+    metrics: {
+      facilities: 4200,
+      dailyUsers: 800,
+      records: "68K providers"
+    },
     deploymentStatus: "live",
     lastUpdated: "2025-01-08",
     links: {
@@ -114,7 +181,9 @@ export const ecosystemApps = [
   },
   {
     id: "ulendo-port-health",
+    slug: "ulendo-port-health",
     title: "Ulendo / Lwendo Port Health MIS",
+    summary: "Border health surveillance and traveler screening platform aligned to IHR requirements.",
     purpose: "Management Information System for port health operations, border health surveillance, and international health regulations compliance.",
     keyFeatures: [
       "Traveler health screening",
@@ -125,6 +194,26 @@ export const ecosystemApps = [
       "Integration with international health systems"
     ],
     targetUsers: ["Port health officers", "Border health staff", "Public health officials"],
+    owner: "MoHCC Port Health",
+    contactEmail: "porthealth@mohcc.gov.zw",
+    modules: [
+      "Traveler declaration",
+      "Screening & triage",
+      "Vaccination certificate validation",
+      "Incident reporting"
+    ],
+    integrationHighlights: [
+      "eVisa and immigration feeds",
+      "Sync with WHO Event Information Site",
+      "Feeds analytics dashboards",
+      "QR-code verification service"
+    ],
+    deploymentRegions: ["Harare International Airport", "Beitbridge", "Plumtree"],
+    metrics: {
+      facilities: 6,
+      dailyUsers: 120,
+      records: "1.2M traveler entries"
+    },
     deploymentStatus: "pilot",
     lastUpdated: "2024-12-18",
     links: {
@@ -149,7 +238,9 @@ export const ecosystemApps = [
   },
   {
     id: "mushex-payments",
+    slug: "mushex-payments",
     title: "MusheX Payments",
+    summary: "Unified health payments and billing engine for government facilities, private partners, and mobile money providers.",
     purpose: "Healthcare payment processing and billing system integrated with Impilo EHR for seamless financial transactions.",
     keyFeatures: [
       "Payment processing",
@@ -160,6 +251,26 @@ export const ecosystemApps = [
       "Multi-payment method support"
     ],
     targetUsers: ["Finance officers", "Healthcare administrators", "Billing staff"],
+    owner: "MoHCC Finance",
+    contactEmail: "payments@mohcc.gov.zw",
+    modules: [
+      "Patient billing",
+      "Insurance claims",
+      "Revenue reporting",
+      "Mobile money settlement"
+    ],
+    integrationHighlights: [
+      "Impilo EHR encounter charges",
+      "ZETDC payment gateway",
+      "GovPay integration",
+      "Bank EFT exports"
+    ],
+    deploymentRegions: ["Harare Central", "Bulawayo pilot", "Provincial hospitals"],
+    metrics: {
+      facilities: 55,
+      dailyUsers: 260,
+      records: "ZWL 2.1B processed"
+    },
     deploymentStatus: "rolling-out",
     lastUpdated: "2025-01-05",
     links: {
@@ -184,7 +295,9 @@ export const ecosystemApps = [
   },
   {
     id: "impilo-fundo",
+    slug: "impilo-fundo",
     title: "Impilo Fundo",
+    summary: "Digital learning platform delivering onboarding, certifications, and role-based curricula for the Impilo ecosystem.",
     purpose: "Learning Management System for training healthcare workers, community members, and system administrators on Impilo ecosystem.",
     keyFeatures: [
       "Online course delivery",
@@ -195,6 +308,26 @@ export const ecosystemApps = [
       "Mobile learning"
     ],
     targetUsers: ["Healthcare workers", "Community members", "System administrators", "Developers"],
+    owner: "MoHCC Capacity Development",
+    contactEmail: "fundo@mohcc.gov.zw",
+    modules: [
+      "Self-paced courses",
+      "Assessments & badges",
+      "Learning paths",
+      "Cohort management"
+    ],
+    integrationHighlights: [
+      "SSO with Impilo ID",
+      "Progress webhooks to CoP portal",
+      "Badge issuance to member directory",
+      "Offline download for low bandwidth"
+    ],
+    deploymentRegions: ["National virtual campus"],
+    metrics: {
+      facilities: 0,
+      dailyUsers: 1800,
+      records: "14K learners"
+    },
     deploymentStatus: "live",
     lastUpdated: "2025-01-12",
     links: {
@@ -225,7 +358,9 @@ export const ecosystemApps = [
   },
   {
     id: "analytics-dashboards",
+    slug: "analytics-dashboards",
     title: "Analytics & Dashboards",
+    summary: "Enterprise analytics fabric delivering real-time dashboards, predictive models, and programme scorecards.",
     purpose: "Comprehensive analytics and visualization platform for healthcare data insights, population health monitoring, and decision support.",
     keyFeatures: [
       "Real-time dashboards",
@@ -236,6 +371,26 @@ export const ecosystemApps = [
       "Data export capabilities"
     ],
     targetUsers: ["Health administrators", "Public health officials", "Data analysts", "Decision makers"],
+    owner: "MoHCC Monitoring & Evaluation",
+    contactEmail: "analytics@mohcc.gov.zw",
+    modules: [
+      "Real-time dashboards",
+      "Indicator builder",
+      "Predictive models",
+      "Data export services"
+    ],
+    integrationHighlights: [
+      "Ingests DHIS2, Impilo EHR, Lab feeds",
+      "PowerBI and Metabase connectors",
+      "Automated facility scorecards",
+      "GIS overlays"
+    ],
+    deploymentRegions: ["National Command Centre", "Provincial health offices"],
+    metrics: {
+      facilities: 0,
+      dailyUsers: 950,
+      records: "3.5B data points"
+    },
     deploymentStatus: "live",
     lastUpdated: "2025-01-14",
     links: {

@@ -13,6 +13,7 @@ import Documentation from "./pages/Documentation";
 import Solutions from "./pages/Solutions";
 import Contact from "./pages/Contact";
 import Ecosystem from "./pages/Ecosystem";
+import AppDetails from "./pages/AppDetails";
 import AdminDashboard from "./pages/AdminDashboard";
 import NewsUpdates from "./pages/NewsUpdates";
 import Publications from "./pages/Publications";
@@ -52,6 +53,7 @@ function AppContent() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/solutions" element={<Solutions />} />
           <Route path="/ecosystem" element={<Ecosystem />} />
+          <Route path="/ecosystem/:slug" element={<AppDetails />} />
           <Route path="/admin/*" element={<AdminDashboard />} />
         </Routes>
       </main>
