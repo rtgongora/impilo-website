@@ -48,14 +48,35 @@ The public should only need to know one address: `impilo.mohcc.gov.zw`.
   requests, provider/facility work, learning progress, orders, referrals and transactions all point
   to vNext.
 
+## Visual identity — luminous glass pass
+
+After the structural refactor, a design pass gave the gateway a distinctive, **luminous** identity —
+deliberately the opposite of vNext's dark operational console, and a fresher palette than the old
+site's heavy `green-900`:
+
+- **Palette** (tailwind tokens + `src/index.css`): mint-white ground `#F4FAF7`, deep-pine ink
+  `#0A2A20`, luminous emerald `#10B981/#059669`, aqua-teal `#2DD4BF` backlight, one restrained amber
+  spark `#F5B301`. Glass = white ~62% + blur.
+- **Glossy backlit hero** (`GatewayHero.jsx`): a slow drifting emerald/teal/amber **aurora** behind a
+  gradient-clipped "Impilo" wordmark; three **glass choice-tiles** with an inner top-highlight gloss,
+  soft emerald shadows, and a colored glow that blooms on hover; fine grain to avoid gradient banding.
+- **Global roll-out**: glass `Navbar` with a gradient "Log in for work" handoff; a luminous
+  `PageLayout` header shared by every sub-page (replacing the dark green banner); deep-pine on-brand
+  `Footer` with an emerald top accent; and the Get Involved hero re-lit to match.
+- Utilities (`.glass`, `.aurora/.blob-*`, `.grain`, `.gw-tile`, `.text-brand-gradient`) live in
+  `src/index.css`; all motion respects `prefers-reduced-motion`.
+
+Additional files changed in this pass: `tailwind.config.js`, `src/index.css`,
+`src/components/PageLayout.jsx`, plus restyled `GatewayHero.jsx`, `Navbar.jsx`, `Footer.jsx`,
+`GetInvolved.jsx`.
+
 ## Validation
 
 - `npm install` — success.
-- `npm run lint` — **passing (0 errors, 0 warnings)** after fixing one unescaped-entity error I
-  introduced (title apostrophe) and removing the orphaned AnimatedHero warning.
-- `npm run build` — _to be recorded_ once the image-asset transfer completes (all referenced
-  images/documents verified present on the source server; the Documentation filenames and the
-  Navbar/Solutions/Technical/Community images were confirmed to exist).
+- `npm run lint` — **passing (0 errors, 0 warnings)**.
+- `npm run build` — **passing** (`✓ built in ~4.3s`). All 35 imported assets resolve, including the
+  four ecosystem documents. Output bundle ≈ 423 kB JS (137 kB gzip) + 37 kB CSS; the 3 MB `1.png`
+  hero image is the largest asset (see follow-up #1).
 
 ## Assumptions
 
