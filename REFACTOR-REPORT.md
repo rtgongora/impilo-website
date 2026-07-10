@@ -87,13 +87,32 @@ Additional files changed in this pass: `tailwind.config.js`, `src/index.css`,
 - Component filenames were kept (Solutions, ELearning, Documentation) to minimise churn; only their
   content/route labels were reframed.
 
-## Follow-ups before deployment to impilo.mohcc.gov.zw
+## Deployment status (2026-07-10)
 
-1. **Image weight:** ~30M of uncompressed hero PNGs remain in `src/assets/images` (e.g. a 6.5M and
-   several 3–4.5M PNGs). Compress/resize before production for mobile performance.
-2. **Confirm vNext URLs/paths** with the platform team and set the `VITE_VNEXT_*` env vars for the
-   production build.
-3. **Deep review of remaining pages** (`Community`, `Contact`, `Features`, `Technical`) for any lingering
+The gateway is **live** at https://impilo.mohcc.gov.zw. It is served as an nginx container
+(`impilo/public-website`) in the vNext preview cluster; Traefik IngressRoute (priority 50000) claims
+`/`, the public content paths and `/assets`, while all operational paths (`/auth`, `/work`, `/care`,
+`/learning`, …) continue to route to vNext. SPA fallback is `try_files $uri $uri/ /index.html`.
+
+## Branding & performance pass (2026-07-10)
+
+- **Identity sweep:** all "digital health ecosystem" identity phrasing replaced with
+  **"National Health Operating System"** across the landing page, `index.html` meta, About,
+  Services, Resources and Get Involved. Brand statement ("Impilo means health. Impilo means life.
+  Health. Life. Connected.") placed on the hero and in the footer About block.
+- **Logo:** the official Impilo wordmark (SVG) is the hero centrepiece; `<h1>` kept for screen readers.
+- **Image weight:** hero photo `1.png` 3 MB → 44 KB (`1.webp`, 1200 px), navbar MOHCC logo
+  480 KB → 12 KB (200 px palette PNG). Largest remaining assets are the four downloadable
+  `.docx` ecosystem documents (intentional content).
+
+## Remaining follow-ups
+
+1. **Confirm vNext URLs/paths** with the platform team and set the `VITE_VNEXT_*` env vars for the
+   production build (defaults point at `https://impilo.mohcc.gov.zw/auth/login`).
+2. **Deep review of remaining pages** (`Community`, `Contact`, `Features`, `Technical`) for any lingering
    "EHR-only" phrasing — headings were reframed at the gateway level; a full copy pass is recommended.
-4. **Hosting:** static build output (`dist/`) served at `impilo.mohcc.gov.zw`, with the auth/login
-   handoff pointing at the vNext ingress. Not deployed here (per instruction).
+3. **Upstream reconciliation:** GitHub `zimttech/impilo-website` `main` (2a68fad) is ~4 commits /
+   ~13k lines ahead of what production actually served (0e6f146) — an undeployed parallel
+   "ecosystem transform" (NewsUpdates, Publications, api.js). This branch was grafted onto the real
+   production baseline. Whether to merge, cherry-pick or retire the undeployed work is an explicit
+   team decision (see PR body).
