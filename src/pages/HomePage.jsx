@@ -209,14 +209,14 @@ const HomePage = () => {
   return (
     <div className="min-h-screen">
       <Helmet>
-        <title>Impilo — Zimbabwe&apos;s National Digital Health Ecosystem</title>
+        <title>Impilo — Zimbabwe&apos;s National Health Operating System</title>
         <meta
           name="description"
-          content="Impilo is Zimbabwe's national digital health ecosystem for care, connection and service delivery — a public gateway to digital health information, training, resources and support, led by the Ministry of Health and Child Care."
+          content="Impilo means health. Impilo means life. Health. Life. Connected. — the front door to Zimbabwe's National Health Operating System: information, training, resources and support, led by the Ministry of Health and Child Care."
         />
         <meta
           name="keywords"
-          content="Impilo, Zimbabwe, digital health ecosystem, MoHCC, telemedicine, electronic health records, health services, e-learning, interoperability"
+          content="Impilo, Zimbabwe, National Health Operating System, MoHCC, telemedicine, electronic health records, health services, e-learning, interoperability"
         />
         <link rel="canonical" href="https://impilo.mohcc.gov.zw" />
         <meta
@@ -239,14 +239,14 @@ const HomePage = () => {
           <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
             <div>
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight">
-                Zimbabwe&apos;s national digital health ecosystem
+                Zimbabwe&apos;s National Health Operating System
               </h1>
               <p className="text-lg md:text-xl text-gray-600 mb-6 md:mb-8 leading-relaxed">
                 Impilo means life in IsiNdebele and health in IsiZulu. More than an electronic
-                health record, Impilo connects care, telemedicine, registries, learning,
-                diagnostics, public health programmes, citizen services and health system
-                intelligence — designed and developed by a 100% Zimbabwean team and led by the
-                Ministry of Health and Child Care (MoHCC).
+                health record, Impilo is the operating system of a nation&apos;s health — connecting
+                care, telemedicine, registries, learning, diagnostics, public health programmes,
+                citizen services and health system intelligence. Designed and developed by a 100%
+                Zimbabwean team and led by the Ministry of Health and Child Care (MoHCC).
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                 <div className="bg-green-50 p-4 md:p-6 rounded-xl">

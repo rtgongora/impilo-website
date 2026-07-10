@@ -52,7 +52,7 @@ const GatewayHero = () => {
           className="glass-strong inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-emerald-700 shadow-soft"
         >
           <span className="h-[7px] w-[7px] rounded-full bg-emerald-500 ring-4 ring-emerald-500/20" />
-          Zimbabwe&apos;s national digital health ecosystem
+          Zimbabwe&apos;s National Health Operating System
         </motion.span>
 
         {/* The official Impilo wordmark IS the hero. Screen readers still get an h1. */}
@@ -82,8 +82,9 @@ const GatewayHero = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mx-auto mt-4 max-w-[60ch] text-[clamp(15px,2vw,18px)] leading-relaxed text-[#47635A] [text-wrap:pretty]"
         >
-          One trusted place for care, connection and service delivery — for the public, for health
-          workers, and for the institutions that serve them.
+          Impilo means health. Impilo means life. This is its front door — one trusted place for
+          care, connection and service delivery, for the public, for health workers, and for the
+          institutions that serve them.
         </motion.p>
 
         <p className="mt-10 mb-4 text-[15px] font-bold tracking-tight text-pine">

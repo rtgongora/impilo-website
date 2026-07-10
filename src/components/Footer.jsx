@@ -6,8 +6,8 @@ const Footer = () => {
     {
       title: "About Impilo",
       content: [
-        "Zimbabwe's national digital health ecosystem for care, connection and service delivery.",
-        "A public gateway to digital health information, training, resources and support — led by the Ministry of Health and Child Care."
+        "Impilo means health. Impilo means life. Health. Life. Connected.",
+        "The front door to Zimbabwe's National Health Operating System — information, training, resources and support, led by the Ministry of Health and Child Care."
       ]
     },
     {
