@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { HeartPulse, LogIn, Info, ArrowRight } from "lucide-react";
+import impiloLogo from "../assets/logo/impilo.svg";
 import { links } from "../config/links";
 
 // The public gateway's first screen: luminous, glossy, rounded-minimalist.
@@ -54,14 +55,17 @@ const GatewayHero = () => {
           Zimbabwe&apos;s national digital health ecosystem
         </motion.span>
 
-        <motion.h1
+        {/* The official Impilo wordmark IS the hero. Screen readers still get an h1. */}
+        <h1 className="sr-only">Impilo</h1>
+        <motion.img
+          src={impiloLogo}
+          alt=""
+          aria-hidden="true"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.05 }}
-          className="text-brand-gradient mt-6 text-[clamp(58px,12vw,132px)] font-extrabold leading-[0.92] tracking-[-0.045em] [text-wrap:balance]"
-        >
-          Impilo
-        </motion.h1>
+          className="mx-auto mt-8 w-[min(78vw,460px)] drop-shadow-[0_10px_30px_rgba(6,95,70,0.18)]"
+        />
 
         <motion.p
           initial={{ opacity: 0 }}
