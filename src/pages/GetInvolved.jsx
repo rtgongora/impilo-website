@@ -99,10 +99,18 @@ const GetInvolved = () => {
       </Helmet>
 
       {/* Hero */}
-      <section className="bg-gradient-to-br from-green-900 to-green-700 pt-32 pb-16 text-white">
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold md:text-5xl">Get Involved</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-green-50/90">
+      <section className="relative overflow-hidden pt-32 pb-16">
+        <div className="aurora" aria-hidden="true">
+          <span className="blob blob-e" />
+          <span className="blob blob-t" />
+          <span className="blob blob-a" />
+        </div>
+        <div className="grain" aria-hidden="true" />
+        <div className="relative z-[2] mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+          <h1 className="text-brand-gradient text-4xl font-extrabold tracking-tight md:text-5xl [text-wrap:balance]">
+            Get Involved
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-[#47635A] [text-wrap:pretty]">
             Impilo is built with — not just for — Zimbabwe&apos;s health community. There are many
             ways to take part, whoever you are.
           </p>
@@ -110,7 +118,7 @@ const GetInvolved = () => {
             {audiences.map((a) => (
               <span
                 key={a}
-                className="rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-green-50 ring-1 ring-white/20"
+                className="glass-strong rounded-full px-4 py-1.5 text-sm font-semibold text-emerald-700 shadow-soft"
               >
                 {a}
               </span>

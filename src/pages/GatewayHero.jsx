@@ -1,19 +1,19 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { HeartPulse, LogIn, Info, ArrowRight } from "lucide-react";
-import impilo from "../assets/logo/impilo.svg";
 import { links } from "../config/links";
 
-// The public gateway's first screen: calm, mobile-first, plain language.
-// Three obvious choices. Operational journeys hand off to vNext via external
-// anchors; "Learn about Impilo" stays on the public website.
+// The public gateway's first screen: luminous, glossy, rounded-minimalist.
+// A soft emerald/teal aurora provides the backlighting on a light ground; three
+// glass tiles present the only decisions that matter. Operational choices hand
+// off to vNext via external anchors; "Learn about Impilo" stays on the website.
 const GatewayHero = () => {
   const choices = [
     {
       kind: "external",
       href: links.vnextCare,
       title: "Get health services",
-      description: "Access your health services and citizen tools",
+      description: "Access your health services and citizen tools.",
       icon: <HeartPulse className="h-6 w-6" />,
       primary: true,
     },
@@ -21,84 +21,107 @@ const GatewayHero = () => {
       kind: "external",
       href: links.vnextWork,
       title: "Log in for work",
-      description: "For health workers, providers and facilities",
+      description: "For health workers, providers and facilities.",
       icon: <LogIn className="h-6 w-6" />,
     },
     {
       kind: "internal",
       to: "/about",
       title: "Learn about Impilo",
-      description: "Understand the ecosystem and how it helps",
+      description: "Understand the ecosystem and how it helps.",
       icon: <Info className="h-6 w-6" />,
     },
   ];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-green-900 via-green-800 to-green-700 text-white">
-      <div className="absolute inset-0 opacity-10" aria-hidden="true">
-        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-white blur-3xl" />
-        <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-yellow-200 blur-3xl" />
+    <section className="relative overflow-hidden">
+      {/* backlighting */}
+      <div className="aurora" aria-hidden="true">
+        <span className="blob blob-e" />
+        <span className="blob blob-t" />
+        <span className="blob blob-a" />
       </div>
+      <div className="grain" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-4 py-16 sm:px-6 md:py-28 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+      <div className="relative z-[2] mx-auto max-w-6xl px-6 pt-28 pb-16 text-center md:pt-36">
+        <motion.span
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center"
+          transition={{ duration: 0.5 }}
+          className="glass-strong inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-emerald-700 shadow-soft"
         >
-          <img src={impilo} alt="Impilo" className="mx-auto mb-6 h-14 md:h-20 drop-shadow-lg" />
-          <h1 className="text-4xl font-bold leading-tight md:text-6xl">Impilo</h1>
-          <p className="mt-3 text-xl font-semibold text-green-100 md:text-2xl">
-            Health. Life. Connected.
-          </p>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-green-50/90 md:text-lg">
-            Zimbabwe&apos;s national digital health ecosystem for care, connection and service delivery.
-          </p>
-        </motion.div>
+          <span className="h-[7px] w-[7px] rounded-full bg-emerald-500 ring-4 ring-emerald-500/20" />
+          Zimbabwe&apos;s national digital health ecosystem
+        </motion.span>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.05 }}
+          className="text-brand-gradient mt-6 text-[clamp(58px,12vw,132px)] font-extrabold leading-[0.92] tracking-[-0.045em] [text-wrap:balance]"
+        >
+          Impilo
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-3 text-[clamp(20px,3.4vw,30px)] font-semibold tracking-tight text-pine-700"
+        >
+          Health. Life. <span className="font-bold text-aqua">Connected.</span>
+        </motion.p>
 
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-10 text-center text-lg font-medium text-white md:text-xl"
+          className="mx-auto mt-4 max-w-[60ch] text-[clamp(15px,2vw,18px)] leading-relaxed text-[#47635A] [text-wrap:pretty]"
         >
-          What would you like to do?
+          One trusted place for care, connection and service delivery — for the public, for health
+          workers, and for the institutions that serve them.
         </motion.p>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        <p className="mt-10 mb-4 text-[15px] font-bold tracking-tight text-pine">
+          What would you like to do?
+        </p>
+
+        <div className="grid gap-4 sm:grid-cols-3">
           {choices.map((choice, i) => {
             const inner = (
               <>
                 <span
-                  className={`inline-flex h-12 w-12 items-center justify-center rounded-full ${
-                    choice.primary ? "bg-green-600 text-white" : "bg-green-100 text-green-700"
+                  className={`relative grid h-13 w-13 place-items-center rounded-2xl ${
+                    choice.primary
+                      ? "bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-[0_10px_22px_-8px_rgba(6,95,70,.65)] ring-0"
+                      : "border border-emerald-500/20 bg-gradient-to-br from-emerald-500/15 to-aqua/10 text-emerald-700"
                   }`}
+                  style={{ height: 52, width: 52 }}
                 >
                   {choice.icon}
                 </span>
-                <span className="mt-4 block text-lg font-bold text-gray-900">{choice.title}</span>
-                <span className="mt-1 block text-sm text-gray-600">{choice.description}</span>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-green-700">
-                  Continue <ArrowRight className="h-4 w-4" />
+                <h3 className="relative mt-4 text-[20px] font-bold tracking-tight text-pine">{choice.title}</h3>
+                <p className="relative mt-1 text-[14.5px] leading-relaxed text-[#47635A]">{choice.description}</p>
+                <span className="relative mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700">
+                  Continue <ArrowRight className="go-arrow h-4 w-4" />
                 </span>
               </>
             );
-            const cardClass =
-              "group flex h-full flex-col rounded-2xl bg-white p-6 text-left shadow-lg transition-all hover:-translate-y-1 hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-white/40";
+            const cls =
+              "gw-tile flex h-full flex-col rounded-4xl p-6 text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/30";
             return (
               <motion.div
                 key={choice.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 + i * 0.1 }}
+                transition={{ duration: 0.5, delay: 0.35 + i * 0.1 }}
               >
                 {choice.kind === "external" ? (
-                  <a href={choice.href} className={cardClass}>
+                  <a href={choice.href} className={cls}>
                     {inner}
                   </a>
                 ) : (
-                  <Link to={choice.to} className={cardClass}>
+                  <Link to={choice.to} className={cls}>
                     {inner}
                   </Link>
                 )}
@@ -107,8 +130,11 @@ const GatewayHero = () => {
           })}
         </div>
 
-        <p className="mt-8 text-center text-sm text-green-100/80">
-          One address for everything: <span className="font-semibold text-white">impilo.mohcc.gov.zw</span>
+        <p className="mt-9 text-sm text-[#47635A]">
+          One address for everything: <span className="font-bold text-pine">impilo.mohcc.gov.zw</span>
+        </p>
+        <p className="mt-2 text-[12.5px] uppercase tracking-[0.04em] text-[#7C948B]">
+          Care · Telemedicine · Records · Learning · Public health · Citizen services
         </p>
       </div>
     </section>

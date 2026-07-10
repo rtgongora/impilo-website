@@ -2,12 +2,120 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom styles */
-.animate-fade-in {
-  animation: fadeIn 1s ease-in;
+/* ============================================================
+   Impilo public gateway — luminous glass design system
+   Light, fresh, health-green anchored. The opposite of a dark
+   operational console: airy ground, soft emerald/teal backlight,
+   glossy glass surfaces, generous rounding.
+   ============================================================ */
+
+:root {
+  --pine: #0A2A20;
+  --pine-700: #0E5C43;
+  --emerald: #10B981;
+  --emerald-deep: #059669;
+  --aqua: #2DD4BF;
+  --spark: #F5B301;
+  --ground: #F4FAF7;
+  --ground-2: #E9F4EE;
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.9);
 }
 
-@keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
+html { scroll-behavior: smooth; }
+
+body {
+  color: var(--pine);
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #FFFFFF 0%, var(--ground) 42%, var(--ground-2) 100%)
+    fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Glass surfaces ---- */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+.glass-strong {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/* ---- Aurora backlighting ---- */
+.aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.aurora .blob { position: absolute; border-radius: 50%; filter: blur(90px); will-change: transform; }
+.aurora .blob-e {
+  width: 620px; height: 620px; left: 6%; top: -10%; opacity: .55;
+  background: radial-gradient(circle at 30% 30%, var(--emerald), transparent 62%);
+  animation: drift1 18s ease-in-out infinite alternate;
+}
+.aurora .blob-t {
+  width: 560px; height: 560px; right: 3%; top: 0%; opacity: .5;
+  background: radial-gradient(circle at 60% 40%, var(--aqua), transparent 62%);
+  animation: drift2 22s ease-in-out infinite alternate;
+}
+.aurora .blob-a {
+  width: 340px; height: 340px; left: 46%; top: 28%; opacity: .2;
+  background: radial-gradient(circle at 50% 50%, var(--spark), transparent 60%);
+  animation: drift3 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift1 { to { transform: translate3d(40px, 30px, 0) scale(1.08); } }
+@keyframes drift2 { to { transform: translate3d(-46px, 26px, 0) scale(1.06); } }
+@keyframes drift3 { to { transform: translate3d(20px, -24px, 0) scale(1.12); } }
+
+/* ---- Fine grain to keep gradients premium (no banding) ---- */
+.grain {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* ---- Gradient-clipped brand text ---- */
+.text-brand-gradient {
+  background: linear-gradient(180deg, #0A2A20 0%, #0E5C43 78%, #0FA968 130%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---- Glossy choice tiles (gateway) ---- */
+.gw-tile {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.62));
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  box-shadow: 0 1px 2px rgba(10,42,32,.04), 0 12px 30px -12px rgba(6,95,70,.22);
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease;
+}
+.gw-tile::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 46%; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0));
+}
+.gw-tile::after {
+  content: ""; position: absolute; inset: auto -30% -60% -30%; height: 70%; z-index: -1;
+  background: radial-gradient(60% 100% at 50% 0%, rgba(16,185,129,.35), transparent 70%);
+  opacity: 0; transition: opacity .3s ease;
+}
+.gw-tile:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgba(10,42,32,.05), 0 30px 60px -22px rgba(6,95,70,.35); }
+.gw-tile:hover::after { opacity: 1; }
+.gw-tile .go-arrow { transition: transform .25s ease; }
+.gw-tile:hover .go-arrow { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gw-tile { transition: none; }
+}
+
+/* legacy helper kept */
+.animate-fade-in { animation: fadeIn 1s ease-in; }
+@keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aurora .blob { animation: none !important; }
 }

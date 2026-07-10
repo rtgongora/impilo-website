@@ -32,8 +32,8 @@ const Navbar = () => {
   return (
     <nav className={`fixed w-full z-50 transition-all duration-300 ${
       isScrolled
-        ? 'bg-white shadow-lg'
-        : 'bg-white/95'
+        ? 'glass shadow-soft'
+        : 'bg-white/60 backdrop-blur-md'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
@@ -74,7 +74,7 @@ const Navbar = () => {
             {/* Operational handoff into vNext — external anchor, not a Router Link. */}
             <a
               href={links.vnextWork}
-              className="ml-2 inline-flex items-center gap-2 rounded-full bg-green-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-green-700 hover:scale-105"
+              className="ml-2 inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-[0_8px_20px_-8px_rgba(6,95,70,.7)] ring-1 ring-inset ring-white/30 transition-all hover:from-emerald-600 hover:to-emerald-700 hover:-translate-y-0.5"
             >
               <LogIn className="h-4 w-4" />
               Log in for work
@@ -114,7 +114,7 @@ const Navbar = () => {
             ))}
             <a
               href={links.vnextWork}
-              className="mt-2 flex items-center justify-center gap-2 rounded-full bg-green-600 px-5 py-3 text-base font-bold text-white shadow-sm"
+              className="mt-2 flex items-center justify-center gap-2 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 px-5 py-3 text-base font-bold text-white shadow-[0_8px_20px_-8px_rgba(6,95,70,.7)] ring-1 ring-inset ring-white/30"
               onClick={() => setIsMenuOpen(false)}
             >
               <LogIn className="h-5 w-5" />
