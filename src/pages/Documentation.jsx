@@ -2,38 +2,38 @@ import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import PageLayout from "../components/PageLayout";
 import { FileText } from "lucide-react";
-import onedoc from '../assets/documents/EstablishmentofaNationalDataDictionaryUsingOpenConceptLaOCL.docx';
-import twodoc from '../assets/documents/ImpiloTechnologyBlueprint.docx';
-import threedoc from '../assets/documents/ImpiloTechnologyStackandOnboardingSummary.docx';
-import fourDoc from '../assets/documents/ImpiloTechnologyBlueprint.docx';
+import dataDictionaryDoc from '../assets/documents/EstablishmentofaNationalDataDictionaryUsingOpenConceptLaOCL.docx';
+import blueprintDoc from '../assets/documents/ImpiloTechnologyBlueprint.docx';
+import stackDoc from '../assets/documents/ImpiloTechnologyStackandOnboardingSummary.docx';
+import standardsDoc from '../assets/documents/MinimumTechnicalStandardsforInteroperabilitywiththeImpiloEcosystem.docx';
 
 const Documentation = () => {
   const documents = [
     {
-      title: "Technology Blueprint",
-      path: fourDoc,
-      description: "Comprehensive technical architecture and system design",
+      title: "Impilo Technology Blueprint",
+      path: blueprintDoc,
+      description: "The technical architecture and system design of the Impilo digital health ecosystem.",
       color: "border-green-500",
       icon: <FileText className="w-6 h-6 text-green-600" />
     },
     {
-      title: "Technology Stack & Onboarding",
-      path: threedoc,
-      description: "Technical stack overview and onboarding procedures",
+      title: "Technology Stack & Onboarding Summary",
+      path: stackDoc,
+      description: "Overview of the technology stack and how teams and institutions onboard onto Impilo.",
       color: "border-yellow-500",
       icon: <FileText className="w-6 h-6 text-yellow-600" />
     },
     {
-      title: "National Data Dictionary",
-      path: onedoc,
-      description: "Standards for health data terminology and definitions",
+      title: "National Data Dictionary (OCL)",
+      path: dataDictionaryDoc,
+      description: "Establishing a national data dictionary using Open Concept Lab — terminology and definitions.",
       color: "border-red-500",
       icon: <FileText className="w-6 h-6 text-red-600" />
     },
     {
-      title: "Technical Standards",
-      path: twodoc,
-      description: "Minimum requirements for system implementation",
+      title: "Minimum Technical Standards for Interoperability",
+      path: standardsDoc,
+      description: "The minimum technical standards for interoperating with the Impilo ecosystem.",
       color: "border-blue-500",
       icon: <FileText className="w-6 h-6 text-blue-600" />
     }
@@ -51,22 +51,22 @@ const Documentation = () => {
   return (
     <PageLayout
       title="Resources"
-      description="Access key resources and documentation for Impilo EHR"
+      description="Key documents and technical resources for the Impilo ecosystem"
     >
       <Helmet>
-        <title>Impilo Documentation - Technical Resources</title>
+        <title>Resources — Impilo Digital Health Ecosystem</title>
         <meta
           name="description"
-          content="Access essential documentation and technical resources for the Impilo EHR system."
+          content="Download key Impilo resources for implementers, technical teams and partners — the Technology Blueprint, Technology Stack & Onboarding Summary, National Data Dictionary (OCL) and Minimum Technical Standards for Interoperability."
         />
         <meta
           name="keywords"
-          content="Impilo documentation, healthcare system docs, EHR implementation"
+          content="Impilo resources, technology blueprint, data dictionary, OCL, interoperability standards, onboarding, Zimbabwe digital health"
         />
-        <link rel="canonical" href="https://impilo.mohcc.gov.zw/documentation" />
+        <link rel="canonical" href="https://impilo.mohcc.gov.zw/resources" />
         <meta
           property="og:title"
-          content="Impilo EHR Documentation Resources"
+          content="Impilo Resources & Documentation"
         />
         <meta property="og:type" content="website" />
       </Helmet>
@@ -78,9 +78,13 @@ const Documentation = () => {
             animate={{ opacity: 1, y: 0 }}
             className="bg-gradient-to-br from-green-50 to-yellow-50 rounded-2xl p-8 md:p-12 border-l-4 border-green-500"
           >
-            <h2 className="text-2xl font-bold text-center mb-8">
-               Resources
+            <h2 className="text-2xl font-bold text-center mb-3">
+              Documents &amp; technical resources
             </h2>
+            <p className="mx-auto mb-8 max-w-2xl text-center text-gray-600">
+              For implementers, technical teams and partners working with the Impilo ecosystem.
+              Click a card to download.
+            </p>
             <div className="grid md:grid-cols-2 gap-6 md:gap-8">
               {documents.map((doc, index) => (
                 <motion.div

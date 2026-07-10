@@ -1,32 +1,26 @@
 import { Link } from 'react-router-dom';
+import { links } from '../config/links';
 
 const Footer = () => {
   const footerSections = [
     {
-      title: "About Impilo EHR",
+      title: "About Impilo",
       content: [
-        "An electronic health records system built to provide modern healthcare solutions to Zimbabwe.",
-        "Empowering healthcare delivery through technology."
+        "Zimbabwe's national digital health ecosystem for care, connection and service delivery.",
+        "A public gateway to digital health information, training, resources and support — led by the Ministry of Health and Child Care."
       ]
     },
     {
-      title: "Quick Links",
+      title: "Explore",
       links: [
         { name: "Home", path: "/" },
-        { name: "Features", path: "/features" },
+        { name: "About Impilo", path: "/about" },
+        { name: "Services", path: "/services" },
         { name: "Resources", path: "/resources" },
-        { name: "Community of Practice", path: "/community" },
-        { name: "Solutions", path: "/solutions" }
+        { name: "Training & Support", path: "/training" },
+        { name: "Get Involved", path: "/get-involved" }
       ]
     },
-    // {
-    //   title: "Resources",
-    //   links: [
-    //     { name: "API Documentation", path: "/docs/api" },
-    //     { name: "Contribution Policy", path: "/docs/contribute" },
-    //     { name: "Technology Stack", path: "/docs/tech" }
-    //   ]
-    // },
     {
       title: "Connect",
       content: [
@@ -68,21 +62,31 @@ const Footer = () => {
               )}
             </div>
           ))}
+
+          <div>
+            <h3 className="text-xl font-bold mb-4 text-green-100">For staff &amp; providers</h3>
+            <p className="text-green-200 mb-3">
+              Care delivery, EHR, telemedicine, learning and workflows happen securely inside Impilo vNext.
+            </p>
+            <a
+              href={links.vnextWork}
+              className="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-green-800 hover:bg-green-50 transition-colors"
+            >
+              Log in for work
+            </a>
+          </div>
         </div>
-        
+
         <div className="border-t border-green-700 mt-12 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-green-200">© 2024 Impilo. All rights reserved.</p>
+            <p className="text-green-200">© 2026 Impilo · Ministry of Health and Child Care, Zimbabwe. All rights reserved.</p>
             <div className="flex space-x-6">
-              <a href="#" className="text-green-200 hover:text-white transition-colors">
-                Privacy Policy
-              </a>
-              <a href="#" className="text-green-200 hover:text-white transition-colors">
-                Terms of Service
-              </a>
-              <a href="#" className="text-green-200 hover:text-white transition-colors">
-                Cookie Policy
-              </a>
+              <Link to="/about" className="text-green-200 hover:text-white transition-colors">
+                About Impilo
+              </Link>
+              <Link to="/contact" className="text-green-200 hover:text-white transition-colors">
+                Contact &amp; Support
+              </Link>
             </div>
           </div>
         </div>

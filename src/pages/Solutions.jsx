@@ -7,14 +7,37 @@ import {
   MessageSquare,
   Lock,
   BarChart3,
+  Video,
+  Users,
+  GraduationCap,
+  ScanLine,
+  Activity,
+  Package,
+  Route,
+  LogIn,
 } from "lucide-react";
 import PageLayout from "../components/PageLayout";
 import cop from "../assets/images/engageB.jpg";
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { links } from "../config/links";
 
 const Solutions = () => {
+  // Public overview of what the Impilo ecosystem supports. Every action to
+  // start, deliver, manage or record a service happens inside vNext.
+  const serviceAreas = [
+    { icon: <Stethoscope className="h-6 w-6" />, title: "Electronic health records", description: "Longitudinal records that follow the person across the continuum of care." },
+    { icon: <Video className="h-6 w-6" />, title: "Telemedicine", description: "Remote consultations connecting clients and providers across distance." },
+    { icon: <Users className="h-6 w-6" />, title: "Citizen health access", description: "Personal health tools and services for members of the public." },
+    { icon: <Activity className="h-6 w-6" />, title: "Provider & facility services", description: "Workspaces and facility modes for health workers and institutions." },
+    { icon: <GraduationCap className="h-6 w-6" />, title: "Learning & capacity building", description: "Training and continuing professional development for the workforce." },
+    { icon: <ScanLine className="h-6 w-6" />, title: "Diagnostics & imaging", description: "Orders, results and imaging workflows across the diagnostic pathway." },
+    { icon: <Shield className="h-6 w-6" />, title: "Public health programmes", description: "Programme delivery, surveillance and population-health coordination." },
+    { icon: <Package className="h-6 w-6" />, title: "Commodities & supply chain", description: "Stock, distribution and last-mile movement of health commodities." },
+    { icon: <BarChart3 className="h-6 w-6" />, title: "Health system intelligence", description: "Insight and analytics to improve quality, efficiency and equity." },
+    { icon: <Route className="h-6 w-6" />, title: "Referrals, orders & coordination", description: "Digital referrals and coordinated care across facilities and teams." },
+  ];
   const ehrFeatures = [
     {
       icon: <Stethoscope className="h-8 w-8 text-green-600" />,
@@ -94,18 +117,18 @@ const Solutions = () => {
 
   return (
     <PageLayout
-      title="Solutions"
-      description="Comprehensive healthcare management solutions"
+      title="Services"
+      description="What Zimbabwe's national digital health ecosystem supports"
     >
       <Helmet>
-        <title>Impilo Solutions - Healthcare Management System</title>
+        <title>Services — Impilo Digital Health Ecosystem</title>
         <meta
           name="description"
-          content="Discover Impilo's comprehensive healthcare solutions including EHR, telehealth, and secure data management."
+          content="An overview of what Impilo supports: electronic health records, telemedicine, citizen access, provider and facility services, learning, diagnostics, public health programmes, commodities, health system intelligence and coordinated care. Service delivery happens in Impilo vNext."
         />
         <meta
           name="keywords"
-          content="healthcare solutions, EHR, telehealth, data security, Zimbabwe healthcare, Impilo solutions"
+          content="Impilo services, digital health ecosystem, EHR, telemedicine, citizen services, diagnostics, public health, commodities, Zimbabwe, MoHCC"
         />
         <link rel="canonical" href="https://impilo.mohcc.gov.zw" />
         <meta
@@ -122,13 +145,45 @@ const Solutions = () => {
 
       <div className="py-12 md:py-20 bg-gradient-to-br from-white to-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Impilo EHR Section */}
+          {/* Ecosystem services overview */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-16"
+          >
+            <h2 className="text-3xl font-bold mb-3 text-gray-800">What Impilo supports</h2>
+            <p className="text-gray-600 max-w-3xl mb-8">
+              Impilo is more than an electronic health record. It is a connected ecosystem. Explore
+              the areas it supports below — and when you&apos;re ready to start, deliver or record a
+              service, you&apos;ll be handed securely into Impilo vNext.
+            </p>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 mb-8">
+              {serviceAreas.map((s) => (
+                <div key={s.title} className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-green-100 text-green-700">
+                    {s.icon}
+                  </span>
+                  <h3 className="mt-3 text-lg font-bold text-gray-900">{s.title}</h3>
+                  <p className="mt-1 text-sm text-gray-600">{s.description}</p>
+                </div>
+              ))}
+            </div>
+            <a
+              href={links.vnextWork}
+              className="inline-flex items-center gap-2 rounded-full bg-green-600 px-6 py-3 font-bold text-white shadow-sm transition-all hover:bg-green-700 hover:scale-105"
+            >
+              <LogIn className="h-5 w-5" /> Log in for work
+            </a>
+          </motion.div>
+
+          {/* Electronic health records */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl font-bold mb-8 text-gray-800">Impilo EHR</h2>
+            <h2 className="text-3xl font-bold mb-8 text-gray-800">Electronic health records</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-16">
               {ehrFeatures.map((feature, index) => (
                 <motion.div
@@ -214,19 +269,26 @@ const Solutions = () => {
             className="bg-gradient-to-br from-yellow-500 to-green-600 rounded-xl md:rounded-2xl p-8 md:p-12 text-white text-center border-2 md:border-4 border-white shadow-xl"
           >
             <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-6">
-              Transform Your Healthcare Delivery
+              Ready to deliver care?
             </h2>
             <p className="text-lg md:text-xl mb-6 md:mb-8 max-w-2xl mx-auto">
-              Experience the future of healthcare with Impilo's comprehensive solutions.
+              Service delivery, records, telemedicine and workflows happen securely inside Impilo
+              vNext. Log in to get to work — or reach out if you&apos;re not sure where to start.
             </p>
-            <Link to="/contact">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                className="bg-white text-green-600 px-6 md:px-8 py-3 rounded-full hover:bg-green-50 transition-colors duration-300 border-2 border-green-200"
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href={links.vnextWork}
+                className="inline-flex items-center gap-2 bg-white text-green-700 px-6 md:px-8 py-3 rounded-full font-bold hover:bg-green-50 transition-colors duration-300 border-2 border-green-200"
               >
-                Contact Us
-              </motion.button>
-            </Link>
+                <LogIn className="h-5 w-5" /> Log in for work
+              </a>
+              <Link
+                to="/contact"
+                className="inline-flex items-center rounded-full border-2 border-white px-6 py-3 font-bold text-white hover:bg-white/10 transition-colors"
+              >
+                Contact us
+              </Link>
+            </div>
           </motion.div>
         </div>
       </div>

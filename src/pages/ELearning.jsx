@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import PageLayout from "../components/PageLayout";
 import {
   BookOpen,
@@ -8,15 +9,17 @@ import {
   FileBox,
   Video,
   GraduationCap,
+  LogIn,
 } from "lucide-react";
+import { links } from "../config/links";
 
 const ELearning = () => {
   const trainingModules = [
     {
       icon: <BookOpen className="h-8 w-8 text-green-600" />,
-      title: "Impilo EHR Operations",
+      title: "Getting started with Impilo",
       description:
-        "Comprehensive step-by-step tutorials covering all system functionalities. Learn essential operations for daily healthcare management and patient care delivery.",
+        "Plain-language orientation to the Impilo ecosystem — what it is, who it's for, and how to find your way around before you begin.",
       color: "border-green-500 bg-green-50",
     },
     {
@@ -44,20 +47,20 @@ const ELearning = () => {
 
   return (
     <PageLayout
-      title="E-Learning"
-      description="Comprehensive training resources for Impilo EHR"
+      title="Training & Support"
+      description="Orientation, guides and support for the Impilo ecosystem"
     >
       <Helmet>
-        <title>Impilo E-Learning - Healthcare Training Platform</title>
+        <title>Training & Support — Impilo</title>
         <meta
           name="description"
-          content="Access comprehensive e-learning resources for Impilo EHR including system operations, data privacy, interoperability standards, and interactive training materials."
+          content="Public orientation, guides, manuals, FAQs and support for Impilo. Course enrolment, learning progress, quizzes and certificates happen securely inside Impilo vNext (Fundo)."
         />
         <meta
           name="keywords"
-          content="healthcare training, EHR system training, medical data standards, healthcare e-learning, Impilo training"
+          content="Impilo training, support, orientation, guides, manuals, onboarding, Fundo, Zimbabwe digital health"
         />
-        <link rel="canonical" href="https://impilo.mohcc.gov.zw/elearning" />
+        <link rel="canonical" href="https://impilo.mohcc.gov.zw/training" />
       </Helmet>
 
       <main className="min-h-screen">
@@ -70,11 +73,12 @@ const ELearning = () => {
                 transition={{ duration: 0.6 }}
               >
                 <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                  Training Modules
+                  Training &amp; Support
                 </h1>
                 <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
-                  Access comprehensive training materials designed to help you master the Impilo EHR system
-                  and deliver better healthcare services.
+                  Orientation, guides and support to help you find your way around Impilo. Actual
+                  courses, learning progress, quizzes and certificates happen inside Impilo vNext
+                  (Fundo) once you log in.
                 </p>
               </motion.div>
             </div>
@@ -117,12 +121,27 @@ const ELearning = () => {
                 <GraduationCap className="h-8 w-8 text-blue-600" />
               </div>
               <h2 className="text-xl md:text-2xl font-bold mb-4">
-                Interactive Learning Content
+                Courses, quizzes &amp; certificates live in Impilo vNext
               </h2>
-              <p className="text-gray-600 text-lg">
-                Engage with our interactive learning materials including videos, quizzes, and 
-                practical scenarios designed to enhance your understanding of the Impilo EHR system.
+              <p className="text-gray-600 text-lg mb-6">
+                Interactive courses, videos, quizzes, practical scenarios, your learning progress and
+                certificates are delivered securely inside Impilo vNext (Fundo). This page is for
+                public orientation and support; log in to start learning and keep your record.
               </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a
+                  href={links.vnextWork}
+                  className="inline-flex items-center gap-2 rounded-full bg-green-600 px-6 py-3 font-bold text-white shadow-sm transition-all hover:bg-green-700 hover:scale-105"
+                >
+                  <LogIn className="h-5 w-5" /> Log in to start learning
+                </a>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center rounded-full border-2 border-green-600 px-6 py-3 font-bold text-green-700 hover:bg-green-50 transition-colors"
+                >
+                  Get support
+                </Link>
+              </div>
             </motion.div>
           </div>
         </section>

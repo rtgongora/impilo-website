@@ -14,7 +14,7 @@ import {
   Clipboard,
   PillIcon,
 } from "lucide-react";
-import AnimatedHero from "./AnimatedHero";
+import GatewayHero from "./GatewayHero";
 import javascript from "../assets/images/JavaScript.png";
 import flutter from "../assets/images/Flutter.png";
 import hl7 from "../assets/images/HL7.png";
@@ -209,14 +209,14 @@ const HomePage = () => {
   return (
     <div className="min-h-screen">
       <Helmet>
-        <title>Impilo - Healthcare Management System in Zimbabwe</title>
+        <title>Impilo — Zimbabwe&apos;s National Digital Health Ecosystem</title>
         <meta
           name="description"
-          content="Impilo is a comprehensive healthcare management system designed and developed by Zimbabweans for Zimbabwe's healthcare system, licensed under MoHCC."
+          content="Impilo is Zimbabwe's national digital health ecosystem for care, connection and service delivery — a public gateway to digital health information, training, resources and support, led by the Ministry of Health and Child Care."
         />
         <meta
           name="keywords"
-          content="healthcare management, Zimbabwe, electronic health records, MoHCC, medical software"
+          content="Impilo, Zimbabwe, digital health ecosystem, MoHCC, telemedicine, electronic health records, health services, e-learning, interoperability"
         />
         <link rel="canonical" href="https://impilo.mohcc.gov.zw" />
         <meta
@@ -231,7 +231,7 @@ const HomePage = () => {
         <meta property="og:url" content="https://impilo.mohcc.gov.zw" />
       </Helmet>
 
-      <AnimatedHero />
+      <GatewayHero />
 
       {/* Introduction Section */}
       <section className="py-12 md:py-24 bg-gradient-to-br from-white to-yellow-50">
@@ -239,13 +239,14 @@ const HomePage = () => {
           <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
             <div>
               <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 md:mb-6 leading-tight">
-                Revolutionizing Healthcare Management in Zimbabwe
+                Zimbabwe&apos;s national digital health ecosystem
               </h1>
               <p className="text-lg md:text-xl text-gray-600 mb-6 md:mb-8 leading-relaxed">
-                Impilo means life in IsiNdebele and health in IsiZulu. Our
-                system has been designed and developed by a 100% Zimbabwean
-                technical team, licensed under the Ministry of Health and Child
-                Care (MoHCC).
+                Impilo means life in IsiNdebele and health in IsiZulu. More than an electronic
+                health record, Impilo connects care, telemedicine, registries, learning,
+                diagnostics, public health programmes, citizen services and health system
+                intelligence — designed and developed by a 100% Zimbabwean team and led by the
+                Ministry of Health and Child Care (MoHCC).
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                 <div className="bg-green-50 p-4 md:p-6 rounded-xl">

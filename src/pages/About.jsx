@@ -63,19 +63,19 @@ const About = () => {
     >
       <Helmet>
         <title>
-          About Impilo - Zimbabwe's National Electronic Health Record System
+          About Impilo — Zimbabwe's National Digital Health Ecosystem
         </title>
         <meta
           name="description"
-          content="Learn about Impilo, Zimbabwe's national EHR system designed to improve healthcare delivery across 1,800+ facilities. Developed by MoHCC since 2015."
+          content="Learn about Impilo — how it evolved from an electronic health record into Zimbabwe's national digital health ecosystem, led by the Ministry of Health and Child Care since 2015, supporting service delivery, interoperability, telemedicine, learning and public health."
         />
         <meta
           name="keywords"
-          content="Impilo, EHR, Zimbabwe healthcare, MoHCC, electronic health records, patient care management, healthcare innovation"
+          content="Impilo, digital health ecosystem, Zimbabwe, MoHCC, electronic health records, telemedicine, interoperability, learning, public health"
         />
         <meta
           property="og:title"
-          content="About Impilo - Zimbabwe's National EHR System"
+          content="About Impilo — Zimbabwe's National Digital Health Ecosystem"
         />
         <meta
           property="og:description"
@@ -131,13 +131,49 @@ const About = () => {
                     </p>
                   </div>
                 </div>
-                <p className="text-gray-600">
+                <p className="text-gray-600 mb-6">
                   With widening support from development partners and donors,
-                  the Impilo EHR system is being scaled up as the unified,
-                  national information system for patient-data and services, per
-                  plans outlined in the National EHR Roadmap and aligned with
-                  the Government of Zimbabwe National Development Strategy 1
-                  (2021-2025).
+                  Impilo is being scaled up as the unified national information
+                  system for patient data and services, per plans outlined in the
+                  National EHR Roadmap and aligned with the Government of Zimbabwe
+                  National Development Strategy 1 (2021-2025).
+                </p>
+                <p className="text-gray-600">
+                  What began as an electronic health record has grown into a
+                  national <strong>digital health ecosystem</strong> — connecting
+                  care, telemedicine, registries, learning, diagnostics, public
+                  health programmes, citizen services and health system
+                  intelligence, so that information and services move safely with
+                  the people they serve.
+                </p>
+              </div>
+            </div>
+          </motion.section>
+
+          {/* Public website vs vNext */}
+          <motion.section
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="max-w-4xl mx-auto mb-16 md:mb-24"
+          >
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+                <h3 className="text-xl font-bold text-gray-800 mb-2">This website</h3>
+                <p className="text-gray-600">
+                  A public gateway for everyone — visibility, orientation,
+                  documentation, training materials, programme updates, support
+                  and how to get involved. One address:{" "}
+                  <span className="font-semibold">impilo.mohcc.gov.zw</span>.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-green-200 bg-green-50 p-6 shadow-sm">
+                <h3 className="text-xl font-bold text-gray-800 mb-2">Impilo vNext</h3>
+                <p className="text-gray-600">
+                  The secure, authenticated platform where care actually happens —
+                  login, EHR, telemedicine, citizen services, provider and facility
+                  work, learning journeys, orders, referrals and audit trails.
+                  You&apos;re handed there whenever you start real work.
                 </p>
               </div>
             </div>
