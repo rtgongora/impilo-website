@@ -63,19 +63,19 @@ const About = () => {
     >
       <Helmet>
         <title>
-          About Impilo — Zimbabwe's National Digital Health Ecosystem
+          About Impilo — Zimbabwe's National Health Operating System
         </title>
         <meta
           name="description"
-          content="Learn about Impilo — how it evolved from an electronic health record into Zimbabwe's national digital health ecosystem, led by the Ministry of Health and Child Care since 2015, supporting service delivery, interoperability, telemedicine, learning and public health."
+          content="Learn about Impilo — how it evolved from an electronic health record into Zimbabwe's National Health Operating System, led by the Ministry of Health and Child Care since 2015, supporting service delivery, interoperability, telemedicine, learning and public health."
         />
         <meta
           name="keywords"
-          content="Impilo, digital health ecosystem, Zimbabwe, MoHCC, electronic health records, telemedicine, interoperability, learning, public health"
+          content="Impilo, National Health Operating System, Zimbabwe, MoHCC, electronic health records, telemedicine, interoperability, learning, public health"
         />
         <meta
           property="og:title"
-          content="About Impilo — Zimbabwe's National Digital Health Ecosystem"
+          content="About Impilo — Zimbabwe's National Health Operating System"
         />
         <meta
           property="og:description"
@@ -140,7 +140,7 @@ const About = () => {
                 </p>
                 <p className="text-gray-600">
                   What began as an electronic health record has grown into a
-                  national <strong>digital health ecosystem</strong> — connecting
+                  national <strong>Health Operating System</strong> — connecting
                   care, telemedicine, registries, learning, diagnostics, public
                   health programmes, citizen services and health system
                   intelligence, so that information and services move safely with

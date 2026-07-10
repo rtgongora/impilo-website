@@ -118,17 +118,17 @@ const Solutions = () => {
   return (
     <PageLayout
       title="Services"
-      description="What Zimbabwe's national digital health ecosystem supports"
+      description="What Zimbabwe's National Health Operating System supports"
     >
       <Helmet>
-        <title>Services — Impilo Digital Health Ecosystem</title>
+        <title>Services — Impilo — National Health Operating System</title>
         <meta
           name="description"
           content="An overview of what Impilo supports: electronic health records, telemedicine, citizen access, provider and facility services, learning, diagnostics, public health programmes, commodities, health system intelligence and coordinated care. Service delivery happens in Impilo vNext."
         />
         <meta
           name="keywords"
-          content="Impilo services, digital health ecosystem, EHR, telemedicine, citizen services, diagnostics, public health, commodities, Zimbabwe, MoHCC"
+          content="Impilo services, National Health Operating System, EHR, telemedicine, citizen services, diagnostics, public health, commodities, Zimbabwe, MoHCC"
         />
         <link rel="canonical" href="https://impilo.mohcc.gov.zw" />
         <meta

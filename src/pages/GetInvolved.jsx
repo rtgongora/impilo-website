@@ -41,7 +41,7 @@ const GetInvolved = () => {
       icon: <Handshake className="h-6 w-6" />,
       title: "Partnership",
       description:
-        "Government, development and implementing partners working with MoHCC to strengthen the digital health ecosystem.",
+        "Government, development and implementing partners working with MoHCC to strengthen the National Health Operating System.",
       cta: { label: "Talk to us", to: "/contact" },
     },
     {
@@ -83,7 +83,7 @@ const GetInvolved = () => {
       icon: <HeartHandshake className="h-6 w-6" />,
       title: "Donors & funders",
       description:
-        "Support Zimbabwe's national digital health ecosystem and help sustain equitable, connected care.",
+        "Support Zimbabwe's National Health Operating System and help sustain equitable, connected care.",
       cta: { label: "Explore partnership", to: "/contact" },
     },
   ];
@@ -94,7 +94,7 @@ const GetInvolved = () => {
         <title>Get Involved — Impilo</title>
         <meta
           name="description"
-          content="Take part in Zimbabwe's national digital health ecosystem — through the Community of Practice, partnership, implementation, technical contribution, training, standards collaboration and feedback."
+          content="Take part in Zimbabwe's National Health Operating System — through the Community of Practice, partnership, implementation, technical contribution, training, standards collaboration and feedback."
         />
       </Helmet>
 

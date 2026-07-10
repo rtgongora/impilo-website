@@ -12,7 +12,7 @@ const Documentation = () => {
     {
       title: "Impilo Technology Blueprint",
       path: blueprintDoc,
-      description: "The technical architecture and system design of the Impilo digital health ecosystem.",
+      description: "The technical architecture and system design of the Impilo Health Operating System.",
       color: "border-green-500",
       icon: <FileText className="w-6 h-6 text-green-600" />
     },
@@ -54,7 +54,7 @@ const Documentation = () => {
       description="Key documents and technical resources for the Impilo ecosystem"
     >
       <Helmet>
-        <title>Resources — Impilo Digital Health Ecosystem</title>
+        <title>Resources — Impilo — National Health Operating System</title>
         <meta
           name="description"
           content="Download key Impilo resources for implementers, technical teams and partners — the Technology Blueprint, Technology Stack & Onboarding Summary, National Data Dictionary (OCL) and Minimum Technical Standards for Interoperability."
