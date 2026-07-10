@@ -43,7 +43,7 @@ import worldBank from "../assets/images/partners/world-bank-logo.webp";
 import zach from "../assets/images/partners/ZACH.webp";
 import zhi from "../assets/images/partners/zhi.webp";
 import zimtech from "../assets/images/partners/zimttech.webp";
-import one from "../assets/images/1.png";
+import one from "../assets/images/1.webp";
 
 const HomePage = () => {
   const partners = [

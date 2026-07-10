@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, LogIn } from 'lucide-react';
-import home from '../assets/images/MOHCC-Logo.png';
+import home from '../assets/images/MOHCC-Logo-sm.png';
 import { links } from '../config/links';
 
 const Navbar = () => {
